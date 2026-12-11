@@ -7,11 +7,11 @@ struct LineStream {
     int index;
 };
 
-LineStream createLineStream(bool& endOfFile, bool& lineTooLong);
-void deleteLineStream(LineStream& ls);
+LineStream lsNew(bool& eof, bool& lineTooLong);
+void lsDel(LineStream& ls);
 
-bool expect(const LineStream& ls, const char* pattern);
-bool expectEndOfFile(const LineStream& ls);
-bool skip(LineStream& ls, const char* pattern);
+bool lsExpect(const LineStream& ls, const char* pattern);
+bool lsExpectEof(const LineStream& ls);
+bool lsSkip(LineStream& ls, const char* pattern);
 
-unsigned int scanUInt(LineStream& ls, bool& notANumber, bool& tooLarge);
+unsigned int lsScanUInt(LineStream& ls, bool& notANum, bool& tooLarge);

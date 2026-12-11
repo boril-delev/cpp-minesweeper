@@ -2,19 +2,19 @@
 
 #include <iostream>
 
-LineStream createLineStream(bool& endOfFile, bool& lineTooLong) {
+LineStream lsNew(bool& eof, bool& lineTooLong) {
     LineStream ls = {new char[MAX_LINE_LEN + 1]{}, 0};
     std::cin.getline(ls.line, MAX_LINE_LEN + 1);
     if (std::cin.fail()) {
         if (std::cin.eof()) {
-            endOfFile = true;
+            eof = true;
         } else {
             lineTooLong = true;
         }
     }
     return ls;
 }
-void deleteLineStream(LineStream& ls) {
+void lsDel(LineStream& ls) {
     delete[] ls.line;
 }
 
@@ -28,14 +28,14 @@ int matchLen(const char* input, const char* pattern) {
     }
     return index;
 }
-bool expect(const LineStream& ls, const char* pattern) {
+bool lsExpect(const LineStream& ls, const char* pattern) {
     int len = matchLen(ls.line + ls.index, pattern);
     return pattern[len] == '\0';
 }
-bool expectEndOfFile(const LineStream& ls) {
+bool lsExpectEof(const LineStream& ls) {
     return ls.line[ls.index] == '\0';
 }
-bool skip(LineStream& ls, const char* pattern) {
+bool lsSkip(LineStream& ls, const char* pattern) {
     int len = matchLen(ls.line + ls.index, pattern);
     if (pattern[len] != '\0') {
         return false;
@@ -50,9 +50,9 @@ bool isDigit(char c) {
 unsigned int toDigit(char c) {
     return c - '0';
 }
-unsigned int scanUInt(LineStream& ls, bool& notANumber, bool& tooLarge) {
+unsigned int lsScanUInt(LineStream& ls, bool& notANum, bool& tooLarge) {
     if (!isDigit(ls.line[ls.index])) {
-        notANumber = true;
+        notANum = true;
         return 0;
     }
     unsigned int num = 0;
