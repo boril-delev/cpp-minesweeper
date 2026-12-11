@@ -1,16 +1,15 @@
-#include "string.h"
+#include "input.h"
 
 #include <iostream>
 
 int main() {
-    std::cout << cmp("abc", "ab") << " " << "1" << '\n';
-    std::cout << cmp("ab", "abc") << " " << "-1" << '\n';
-    std::cout << cmp("abb", "acc") << " " << "-1" << '\n';
-    std::cout << cmp("acc", "abb") << " " << "1" << '\n';
-    std::cout << cmp("abb", "abb") << " " << "0" << '\n';
-    std::cout << cmp("abb", "ac") << " " << "-1" << '\n';
-    std::cout << cmp("ac", "abb") << " " << "1" << '\n';
-    std::cout << cmp("ab", "acc") << " " << "-1" << '\n';
-    std::cout << cmp("acc", "ab") << " " << "1" << '\n';
+    bool endOfFile = false;
+    bool lineTooLong = false;
+    LineStream ls = createLineStream(endOfFile, lineTooLong);
+    std::cout << endOfFile << " " << lineTooLong << '\n';
+    std::cout << "expect \"hi\": " << expect(ls, "hi") << '\n';
+    std::cout << "skip \"hi\": " << skip(ls, "hi") << '\n';
+    std::cout << "current char: " << +*ls.line << '\n';
+    std::cout << "end of file: " << expectEndOfFile(ls) << '\n';
     return 0;
 }
