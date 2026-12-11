@@ -3,7 +3,7 @@
 #include <iostream>
 
 LineStream createLineStream(bool& endOfFile, bool& lineTooLong) {
-    LineStream ls = {new char[MAX_LINE_LEN + 1]{}};
+    LineStream ls = {new char[MAX_LINE_LEN + 1]{}, 0};
     std::cin.getline(ls.line, MAX_LINE_LEN + 1);
     if (std::cin.fail()) {
         if (std::cin.eof()) {
@@ -11,7 +11,6 @@ LineStream createLineStream(bool& endOfFile, bool& lineTooLong) {
         } else {
             lineTooLong = true;
         }
-        return {nullptr};
     }
     return ls;
 }
@@ -19,29 +18,29 @@ void deleteLineStream(LineStream& ls) {
     delete[] ls.line;
 }
 
-bool match(char*& input, const char* pattern) {
-    while (*input != '\0' && *pattern != '\0') {
-        if (*input != *pattern) {
-            return false;
+int matchLen(const char* input, const char* pattern) {
+    int index = 0;
+    while (input[index] != '\0' && pattern[index] != '\0') {
+        if (input[index] != pattern[index]) {
+            break;
         }
-        input++;
-        pattern++;
+        index++;
     }
-    return *pattern == '\0';
+    return index;
 }
 bool expect(const LineStream& ls, const char* pattern) {
-    char* pline = ls.line;
-    return match(pline, pattern);
+    int len = matchLen(ls.line + ls.index, pattern);
+    return pattern[len] == '\0';
 }
 bool expectEndOfFile(const LineStream& ls) {
-    return *ls.line == '\0';
+    return ls.line[ls.index] == '\0';
 }
 bool skip(LineStream& ls, const char* pattern) {
-    char* pline = ls.line;
-    if (!match(pline, pattern)) {
+    int len = matchLen(ls.line + ls.index, pattern);
+    if (pattern[len] != '\0') {
         return false;
     }
-    ls.line = pline;
+    ls.index += len;
     return true;
 }
 
@@ -52,20 +51,20 @@ unsigned int toDigit(char c) {
     return c - '0';
 }
 unsigned int scanUInt(LineStream& ls, bool& notANumber, bool& tooLarge) {
-    if (!isDigit(*ls.line)) {
+    if (!isDigit(ls.line[ls.index])) {
         notANumber = true;
         return 0;
     }
     unsigned int num = 0;
-    while (isDigit(*ls.line)) {
-        unsigned int newNum = num * 10 + toDigit(*ls.line);
+    while (isDigit(ls.line[ls.index])) {
+        unsigned int newNum = num * 10 + toDigit(ls.line[ls.index]);
         // overflow
         if (newNum < num) {
             tooLarge = true;
             return 0;
         }
         num = newNum;
-        ls.line++;
+        ls.index++;
     }
     return num;
 }

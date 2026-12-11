@@ -9,7 +9,8 @@ int main() {
     std::cout << endOfFile << " " << lineTooLong << '\n';
     std::cout << "expect \"hi\": " << expect(ls, "hi") << '\n';
     std::cout << "skip \"hi\": " << skip(ls, "hi") << '\n';
-    std::cout << "current char: " << +*ls.line << '\n';
+    std::cout << "current char: " << +ls.line[ls.index] << '\n';
     std::cout << "end of file: " << expectEndOfFile(ls) << '\n';
+    deleteLineStream(ls);
     return 0;
 }

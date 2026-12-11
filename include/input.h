@@ -4,6 +4,7 @@ const int MAX_LINE_LEN = 1000;
 
 struct LineStream {
     char* line;
+    int index;
 };
 
 LineStream createLineStream(bool& endOfFile, bool& lineTooLong);
