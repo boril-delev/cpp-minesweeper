@@ -1,6 +1,8 @@
 #pragma once
 
 struct Vector {
-    int x;
-    int y;
+    int row;
+    int col;
 };
+
+Vector vecAdd(Vector u, Vector v);
