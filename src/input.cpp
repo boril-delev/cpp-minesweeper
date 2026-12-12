@@ -31,7 +31,7 @@ bool lsExpect(const LineStream& ls, const char* pattern) {
     int len = matchLen(ls.line + ls.index, pattern);
     return pattern[len] == '\0';
 }
-bool lsExpectEof(const LineStream& ls) {
+bool lsExpectEnd(const LineStream& ls) {
     return ls.line[ls.index] == '\0';
 }
 bool lsSkip(LineStream& ls, const char* pattern) {
@@ -46,17 +46,17 @@ bool lsSkip(LineStream& ls, const char* pattern) {
 bool isDigit(char c) {
     return '0' <= c && c <= '9';
 }
-unsigned int toDigit(char c) {
+int toDigit(char c) {
     return c - '0';
 }
-int lsScanUInt(LineStream& ls, unsigned int& num) {
+int lsScanInt(LineStream& ls, int& num) {
     if (!isDigit(ls.line[ls.index])) {
         return ERR_LS_NOT_A_NUM;
     }
-    unsigned int result = 0;
+    int result = 0;
     int err = ERR_NONE;
     while (isDigit(ls.line[ls.index])) {
-        unsigned int newResult = result * 10 + toDigit(ls.line[ls.index]);
+        int newResult = result * 10 + toDigit(ls.line[ls.index]);
         // overflow
         if (result > newResult) {
             err = ERR_LS_NUM_TOO_LARGE;

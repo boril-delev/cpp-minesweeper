@@ -50,7 +50,7 @@ void print(const Game& game, const PlayerSettings& psettings) {
             }
             std::cout << " ";
         }
-        std::cout << '\n';
+        std::cout << std::endl;
     }
 }
 
