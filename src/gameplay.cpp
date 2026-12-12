@@ -55,7 +55,7 @@ void print(const Game& game, const PlayerSettings& psettings) {
 }
 
 int gameOpenTile(Game& game, Vector pos) {
-    if (!isInBounds(game.settings.size, pos)) {
+    if (!vecIsInBounds(game.settings.size, pos)) {
         return ERR_GAME_TILE_OUTSIDE_FIELD;
     }
     char symbol = pfieldGet(game.pfield, pos);
@@ -72,7 +72,7 @@ int gameOpenTile(Game& game, Vector pos) {
     pfieldSet(game.pfield, pos, newSymbol);
 }
 int gameFlagTile(Game& game, Vector pos) {
-    if (!isInBounds(game.settings.size, pos)) {
+    if (!vecIsInBounds(game.settings.size, pos)) {
         return ERR_GAME_TILE_OUTSIDE_FIELD;
     }
     if (pfieldGet(game.pfield, pos) != '.') {

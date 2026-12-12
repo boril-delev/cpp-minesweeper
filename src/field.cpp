@@ -2,13 +2,6 @@
 
 #include <random>
 
-bool isInBounds(Vector size, Vector pos) {
-    return pos.row >= 0 && pos.col >= 0 && pos.row < size.row && pos.col < size.col;
-}
-int getIndex(Vector size, Vector pos) {
-    return size.col * pos.row + pos.col;
-}
-
 bool fieldIsInitialized(const Field& field) {
     return field.bombs != nullptr;
 }
@@ -37,10 +30,10 @@ void fieldDel(Field& field) {
 }
 
 bool fieldGet(const Field& field, Vector pos) {
-    return field.bombs[getIndex(field.size, pos)];
+    return field.bombs[vecIndex(field.size, pos)];
 }
 void fieldSet(const Field& field, Vector pos, bool bomb) {
-    field.bombs[getIndex(field.size, pos)] = bomb;
+    field.bombs[vecIndex(field.size, pos)] = bomb;
 }
 
 char fieldGetSymbol(const Field& field, Vector pos) {
@@ -56,24 +49,7 @@ char fieldGetSymbol(const Field& field, Vector pos) {
     int bombCnt = 0;
     for (int i = 0; i < ADJACENT_CNT; i++) {
         Vector adjacentPos = vecAdd(pos, adjacentOffsets[i]);
-        bombCnt += isInBounds(field.size, adjacentPos) && fieldGet(field, adjacentPos);
+        bombCnt += vecIsInBounds(field.size, adjacentPos) && fieldGet(field, adjacentPos);
     }
     return bombCnt + '0';
-}
-
-void pfieldNew(PlayerField& pfield, Vector size) {
-    pfield = {size, new char[size.row * size.col]};
-    for (int i = 0; i < size.row * size.col; i++) {
-        pfield.symbols[i] = '.';
-    }
-}
-void pfieldDel(PlayerField& pfield) {
-    delete[] pfield.symbols;
-}
-
-char pfieldGet(const PlayerField& pfield, Vector pos) {
-    return pfield.symbols[getIndex(pfield.size, pos)];
-}
-void pfieldSet(const PlayerField& pfield, Vector pos, char symbol) {
-    pfield.symbols[getIndex(pfield.size, pos)] = symbol;
 }
