@@ -3,13 +3,13 @@
 #include "vector.h"
 
 struct PlayerSettings {
-    char unopenecSymbol;
-    char opened0Symbol;
+    char unopenedSymbol;
     char flaggedSymbol;
-    char bombSymbol;
+    char opened0Symbol;
+    char openedBombSymbol;
 };
 
-const PlayerSettings DEFAULT_PLAYER_SETTINGS = {'.', ' ', 'F', '#'};
+const PlayerSettings DEFAULT_PLAYER_SETTINGS = {'.', 'F', ' ', '#'};
 
 struct FieldSettings {
     Vector size;

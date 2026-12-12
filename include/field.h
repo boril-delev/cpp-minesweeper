@@ -1,14 +1,19 @@
 #pragma once
 
 #include "vector.h"
+#include "settings.h"
+
+bool isInBounds(Vector size, Vector pos);
 
 // The secret field data - which tiles are bombs.
 struct Field {
     Vector size;
-    bool* bombs;
+    bool* bombs = nullptr;
 };
 
-void fieldNew(Field& field, Vector size);
+bool fieldIsInitialized(const Field& field);
+
+void fieldNew(Field& field, const FieldSettings& settings, Vector clickPos);
 void fieldDel(Field& field);
 
 bool fieldGet(const Field& field, Vector pos);

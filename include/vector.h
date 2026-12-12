@@ -5,4 +5,5 @@ struct Vector {
     int col;
 };
 
+bool vecEq(Vector u, Vector v);
 Vector vecAdd(Vector u, Vector v);
