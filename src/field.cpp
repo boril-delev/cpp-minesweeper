@@ -40,12 +40,12 @@ void pfieldNew(PlayerField& pfield, Vector size) {
     pfield = {size, new char[size.row * size.col]};
 }
 void pfieldDel(PlayerField& pfield) {
-    delete[] pfield.field;
+    delete[] pfield.symbols;
 }
 
 char pfieldGet(const PlayerField& pfield, Vector pos) {
-    return pfield.field[getIndex(pfield.size, pos)];
+    return pfield.symbols[getIndex(pfield.size, pos)];
 }
-void pfieldSet(const PlayerField& pfield, Vector pos, char c) {
-    pfield.field[getIndex(pfield.size, pos)] = c;
+void pfieldSet(const PlayerField& pfield, Vector pos, char symbol) {
+    pfield.symbols[getIndex(pfield.size, pos)] = symbol;
 }

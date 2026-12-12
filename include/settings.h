@@ -3,16 +3,17 @@
 #include "vector.h"
 
 struct PlayerSettings {
-    char tileSymbol;
-    char flagSymbol;
-    char mineSymbol;
+    char unopenecSymbol;
+    char opened0Symbol;
+    char flaggedSymbol;
+    char bombSymbol;
 };
 
-const PlayerSettings DEFAULT_PLAYER_SETTINGS = {'.', 'F', '#'};
+const PlayerSettings DEFAULT_PLAYER_SETTINGS = {'.', ' ', 'F', '#'};
 
 struct FieldSettings {
     Vector size;
-    int mineCnt;
+    int bombCnt;
     unsigned long long seed;
 };
 

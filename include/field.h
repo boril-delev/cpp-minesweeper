@@ -2,7 +2,7 @@
 
 #include "vector.h"
 
-// The field data - which tiles are bombs.
+// The secret field data - which tiles are bombs.
 struct Field {
     Vector size;
     bool* bombs;
@@ -15,20 +15,20 @@ bool fieldGet(const Field& field, Vector pos);
 void fieldSet(const Field& field, Vector pos, bool bomb);
 
 // If the tile is a bomb, returns '#'. Otherwise, returns '0'-'8' depending on how many bombs are around it.
-char fieldGetTileSymbol(const Field& field, Vector pos);
+char fieldGetSymbol(const Field& field, Vector pos);
 
 // The field as it is perceived by the player.
 struct PlayerField {
     Vector size;
-    // '#' = bomb (only if that tile is open)
-    // 'F' = flag
-    // '.' = unknown
-    // '0'-'8' = number of bombs around
-    char* field;
+    // - '.' = unopened tile
+    // - 'F' = flagged tile
+    // - '0'-'8' = opened tile without a bomb; shows number of bombs around
+    // - '#' = opened tile with a bomb
+    char* symbols;
 };
 
 void pfieldNew(PlayerField& pfield, Vector size);
 void pfieldDel(PlayerField& pfield);
 
 char pfieldGet(const PlayerField& pfield, Vector pos);
-void pfieldSet(const PlayerField& pfield, Vector pos, char c);
+void pfieldSet(const PlayerField& pfield, Vector pos, char symbol);
