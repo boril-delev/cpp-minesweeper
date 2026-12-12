@@ -13,6 +13,7 @@ const PlayerSettings DEFAULT_PLAYER_SETTINGS = {'.', 'F', '#'};
 struct FieldSettings {
     Vector size;
     int mineCnt;
+    unsigned long long seed;
 };
 
 const FieldSettings FIELD_SETTINGS_EASY   = {{ 9,  9},  10};

@@ -4,8 +4,8 @@ int getIndex(Vector size, Vector pos) {
     return size.col * pos.row + pos.col;
 }
 
-Field fieldNew(Vector size) {
-    return {size, new bool[size.row * size.col]};
+void fieldNew(Field& field, Vector size) {
+    field = {size, new bool[size.row * size.col]};
 }
 void fieldDel(Field& field) {
     delete[] field.bombs;
@@ -36,8 +36,8 @@ char fieldGetTileSymbol(const Field& field, Vector pos) {
     return bombCnt + '0';
 }
 
-PlayerField pfieldNew(Vector size) {
-    return {size, new char[size.row * size.col]};
+void pfieldNew(PlayerField& pfield, Vector size) {
+    pfield = {size, new char[size.row * size.col]};
 }
 void pfieldDel(PlayerField& pfield) {
     delete[] pfield.field;

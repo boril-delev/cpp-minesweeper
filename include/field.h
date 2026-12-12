@@ -8,7 +8,7 @@ struct Field {
     bool* bombs;
 };
 
-Field fieldNew(Vector size);
+void fieldNew(Field& field, Vector size);
 void fieldDel(Field& field);
 
 bool fieldGet(const Field& field, Vector pos);
@@ -27,7 +27,7 @@ struct PlayerField {
     char* field;
 };
 
-PlayerField pfieldNew(Vector size);
+void pfieldNew(PlayerField& pfield, Vector size);
 void pfieldDel(PlayerField& pfield);
 
 char pfieldGet(const PlayerField& pfield, Vector pos);

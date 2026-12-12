@@ -5,7 +5,8 @@ struct LineStream {
     int index;
 };
 
-LineStream lsNew(bool& eof, bool& lineTooLong);
+// Returns `ERR_NONE`, `ERR_LS_LINE_TOO_LONG` or `ERR_LS_UNEXPECTED_EOF`.
+int lsNew(LineStream& ls);
 void lsDel(LineStream& ls);
 
 // Returns true if the following characters in a stream are equal to `pattern`.
@@ -15,5 +16,6 @@ bool lsExpectEof(const LineStream& ls);
 // Returns the same as `lsExpect`. If it's true, it also moves the stream by the length of `pattern`.
 bool lsSkip(LineStream& ls, const char* pattern);
 
-// Reads an unsigned integer from a stream.
-unsigned int lsScanUInt(LineStream& ls, bool& notANum, bool& tooLarge);
+// Reads an unsigned integer from a stream and stores it in `num`.
+// Returns `ERR_NONE`, `ERR_LS_NOT_A_NUM` or `ERR_LS_NUM_TOO_LARGE`.
+int lsScanUInt(LineStream& ls, unsigned int& num);

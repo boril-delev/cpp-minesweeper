@@ -1,19 +1,17 @@
 #include "input.h"
-#include "constants.h"
+#include "error.h"
 
 #include <iostream>
 
-LineStream lsNew(bool& eof, bool& lineTooLong) {
-    LineStream ls = {new char[MAX_LINE_LEN + 1]{}, 0};
-    std::cin.getline(ls.line, MAX_LINE_LEN + 1);
+int lsNew(LineStream& ls) {
+    char* line = new char[MAX_LINE_LEN + 1]{};
+    std::cin.getline(line, MAX_LINE_LEN + 1);
     if (std::cin.fail()) {
-        if (std::cin.eof()) {
-            eof = true;
-        } else {
-            lineTooLong = true;
-        }
+        delete[] line;
+        return std::cin.eof() ? ERR_LS_UNEXPECTED_EOF : ERR_LS_LINE_TOO_LONG;
     }
-    return ls;
+    ls = {line, 0};
+    return ERR_NONE;
 }
 void lsDel(LineStream& ls) {
     delete[] ls.line;
@@ -51,21 +49,23 @@ bool isDigit(char c) {
 unsigned int toDigit(char c) {
     return c - '0';
 }
-unsigned int lsScanUInt(LineStream& ls, bool& notANum, bool& tooLarge) {
+int lsScanUInt(LineStream& ls, unsigned int& num) {
     if (!isDigit(ls.line[ls.index])) {
-        notANum = true;
-        return 0;
+        return ERR_LS_NOT_A_NUM;
     }
-    unsigned int num = 0;
+    unsigned int result = 0;
+    int err = ERR_NONE;
     while (isDigit(ls.line[ls.index])) {
-        unsigned int newNum = num * 10 + toDigit(ls.line[ls.index]);
+        unsigned int newResult = result * 10 + toDigit(ls.line[ls.index]);
         // overflow
-        if (newNum < num) {
-            tooLarge = true;
-            return 0;
+        if (result > newResult) {
+            err = ERR_LS_NUM_TOO_LARGE;
         }
-        num = newNum;
+        result = newResult;
         ls.index++;
     }
-    return num;
+    if (err == ERR_NONE) {
+        num = result;
+    }
+    return err;
 }
