@@ -49,8 +49,11 @@ bool isDigit(char c) {
 int toDigit(char c) {
     return c - '0';
 }
+bool lsExpectInt(const LineStream& ls) {
+    return isDigit(ls.line[ls.index]);
+}
 int lsScanInt(LineStream& ls, int& num) {
-    if (!isDigit(ls.line[ls.index])) {
+    if (!lsExpectInt(ls)) {
         return ERR_LS_NOT_A_NUM;
     }
     int result = 0;

@@ -12,9 +12,9 @@ Vector pickRandomPos(Vector size, std::mt19937& rng) {
     return {row, col};
 }
 
-void fieldNew(Field& field, const FieldSettings& settings, Vector clickPos) {
+void fieldNew(Field& field, const FieldSettings& settings, unsigned long long seed, Vector clickPos) {
     field = {settings.size, new bool[settings.size.row * settings.size.col]{}};
-    std::mt19937 rng(settings.seed);
+    std::mt19937 rng(seed);
     int bombCnt = 0;
     while (bombCnt < settings.bombCnt) {
         Vector bombPos = pickRandomPos(settings.size, rng);

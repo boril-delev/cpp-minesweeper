@@ -28,6 +28,8 @@ bool scanPos(LineStream& ls, Vector& pos) {
         return false;
     }
 
+    // make it 0-indexed
+    pos = vecSub(pos, {1, 1});
     return true;
 }
 
@@ -57,6 +59,10 @@ bool cmdGameFlagTile(LineStream& ls, Game& game) {
     return true;
 }
 bool cmdGameOpenTile(LineStream& ls, Game& game) {
+    if (!lsExpectInt(ls)) {
+        return false;
+    }
+
     Vector pos;
     if (!scanPos(ls, pos)) {
         return true;
@@ -81,11 +87,13 @@ bool cmdGameOpenTile(LineStream& ls, Game& game) {
     return true;
 }
 
-void cmdGameAny(LineStream& ls, Game& game) {
+bool cmdGameAny(LineStream& ls, Game& game) {
     if (cmdGameFlagTile(ls, game)) {
-        return;
+        return true;
     }
     if (cmdGameOpenTile(ls, game)) {
-        return;
+        return true;
     }
+    std::cout << "Error: Unknown command." << std::endl;
+    return true;
 }

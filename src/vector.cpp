@@ -7,6 +7,9 @@ bool vecEq(Vector u, Vector v) {
 Vector vecAdd(Vector u, Vector v) {
     return {u.row + v.row, u.col + v.col};
 }
+Vector vecSub(Vector u, Vector v) {
+    return {u.row - v.row, u.col - v.col};
+}
 
 int vecIndex(Vector size, Vector pos) {
     return size.col * pos.row + pos.col;

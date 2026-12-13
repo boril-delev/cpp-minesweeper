@@ -9,7 +9,7 @@ struct PlayerSettings {
     char openedBombSymbol;
 };
 
-const PlayerSettings DEFAULT_PLAYER_SETTINGS = {'.', 'F', ' ', '#'};
+const PlayerSettings PLAYER_SETTINGS_DEFAULT = {'.', '_', ' ', '#'};
 
 // The field as it is perceived by the player.
 struct PlayerField {

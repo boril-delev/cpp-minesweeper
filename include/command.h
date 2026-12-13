@@ -8,4 +8,5 @@ bool cmdGameFlagTile(LineStream& ls, Game& game);
 // Return true if the command is to be considered executed (even if there is an error).
 bool cmdGameOpenTile(LineStream& ls, Game& game);
 
-void cmdGameAny(Game& game);
+// Returns true if the game is to continue.
+bool cmdGameAny(LineStream& ls, Game& game);

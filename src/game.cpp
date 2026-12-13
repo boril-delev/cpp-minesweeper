@@ -3,7 +3,7 @@
 
 #include <iostream>
 
-int gameStateNew(Game& game, const FieldSettings settings) {
+int gameNew(Game& game, const FieldSettings settings, unsigned long long seed) {
     if (settings.size.row < MIN_FIELD_SIZE.row || settings.size.col < MIN_FIELD_SIZE.col) {
         return ERR_GAME_SIZE_TOO_SMALL;
     }
@@ -18,36 +18,78 @@ int gameStateNew(Game& game, const FieldSettings settings) {
         return ERR_GAME_TOO_MANY_BOMBS;
     }
     game.settings = settings;
+    game.seed = seed;
     pfieldNew(game.pfield, settings.size);
+    return ERR_NONE;
 }
-void gameStateDel(Game& game) {
+void gameDel(Game& game) {
     pfieldDel(game.pfield);
     if (fieldIsInitialized(game.field)) {
         fieldDel(game.field);
     }
 }
 
-void print(const Game& game, const PlayerSettings& psettings) {
+int digitsCnt(int x) {
+    int digitsCnt = 0;
+    do {
+        x /= 10;
+        digitsCnt++;
+    } while (x > 0);
+    return digitsCnt;
+}
+Vector digitsCnt(Vector v) {
+    return {digitsCnt(v.row), digitsCnt(v.col)};
+}
+void printRepeat(char c, int cnt) {
+    for (int i = 0; i < cnt; i++) {
+        std::cout << c;
+    }
+}
+void printWithPadding(char x, int strLen) {
+    printRepeat(' ', strLen - 1);
+    std::cout << x;
+}
+void printWithPadding(int x, int strLen) {
+    printRepeat(' ', strLen - digitsCnt(x));
+    std::cout << x;
+}
+void gamePrint(const Game& game, const PlayerSettings& psettings) {
+    Vector sizeDigitsCnt = {digitsCnt(game.settings.size)};
+    printRepeat(' ', sizeDigitsCnt.row);
+    std::cout << "|";
+    for (int col = 0; col < game.settings.size.col; col++) {
+        printWithPadding(col + 1, sizeDigitsCnt.col);
+        std::cout << " ";
+    }
+    std::cout << std::endl;
+    printRepeat('-', sizeDigitsCnt.row);
+    std::cout << "+";
+    for (int col = 0; col < game.settings.size.col; col++) {
+        printRepeat('-', sizeDigitsCnt.col);
+        std::cout << "-";
+    }
+    std::cout << std::endl;
     for (int row = 0; row < game.settings.size.row; row++) {
+        printWithPadding(row + 1, sizeDigitsCnt.row);
+        std::cout << "|";
         for (int col = 0; col < game.settings.size.col; col++) {
             char symbol = pfieldGet(game.pfield, {row, col});
+            char displaySymbol = symbol;
             switch (symbol) {
             case '.':
-                std::cout << psettings.unopenedSymbol;
+                displaySymbol = psettings.unopenedSymbol;
                 break;
             case 'F':
-                std::cout << psettings.flaggedSymbol;
+                displaySymbol = psettings.flaggedSymbol;
                 break;
             case '0':
-                std::cout << psettings.opened0Symbol;
+                displaySymbol = psettings.opened0Symbol;
                 break;
             case '#':
-                std::cout << psettings.openedBombSymbol;
-                break;
-            default:
-                std::cout << symbol;
+                displaySymbol = psettings.openedBombSymbol;
                 break;
             }
+            printWithPadding(displaySymbol, sizeDigitsCnt.col);
             std::cout << " ";
         }
         std::cout << std::endl;
@@ -66,10 +108,11 @@ int gameOpenTile(Game& game, Vector pos) {
         return ERR_GAME_OPENED_TILE_IS_OPENED;
     }
     if (!fieldIsInitialized(game.field)) {
-        fieldNew(game.field, game.settings, pos);
+        fieldNew(game.field, game.settings, game.seed, pos);
     }
     char newSymbol = fieldGetSymbol(game.field, pos);
     pfieldSet(game.pfield, pos, newSymbol);
+    return ERR_NONE;
 }
 int gameFlagTile(Game& game, Vector pos) {
     if (!vecIsInBounds(game.settings.size, pos)) {
@@ -78,4 +121,6 @@ int gameFlagTile(Game& game, Vector pos) {
     if (pfieldGet(game.pfield, pos) != '.') {
         return ERR_GAME_FLAGGED_TILE_IS_OPENED;
     }
+    pfieldSet(game.pfield, pos, 'F');
+    return ERR_NONE;
 }
