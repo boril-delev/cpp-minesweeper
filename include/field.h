@@ -27,5 +27,4 @@ void fieldDel(Field& field);
 bool fieldGet(const Field& field, Vector pos);
 void fieldSet(const Field& field, Vector pos, bool bomb);
 
-int fieldGetAdjCnt(const Field& field, Vector pos);
 int fieldGetAdjCnt(const Field& field, Vector pos, bool bomb);

@@ -9,7 +9,7 @@ struct PlayerSettings {
     char openBombSymbol;
 };
 
-const PlayerSettings PLAYER_SETTINGS_DEFAULT = {'.', '_', ' ', '#'};
+const PlayerSettings PLAYER_SETTINGS_DEFAULT = {'.', '"', ' ', '#'};
 
 // The field as it is perceived by the player.
 struct PlayerField {
@@ -26,5 +26,5 @@ void pfieldDel(PlayerField& pfield);
 char pfieldGet(const PlayerField& pfield, Vector pos);
 void pfieldSet(const PlayerField& pfield, Vector pos, char symbol);
 
-int pfieldGetAdjCnt(const PlayerField& pfield, Vector pos);
 int pfieldGetAdjCnt(const PlayerField& pfield, Vector pos, char symbol);
+int pfieldGetCnt(const PlayerField& pfield, char symbol);

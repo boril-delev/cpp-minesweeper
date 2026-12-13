@@ -17,19 +17,20 @@ void pfieldSet(const PlayerField& pfield, Vector pos, char symbol) {
     pfield.symbols[vecIndex(pfield.size, pos)] = symbol;
 }
 
-int pfieldGetAdjCnt(const PlayerField& pfield, Vector pos) {
-    int cnt = 0;
-    for (int i = 0; i < ADJ_OFFSET_CNT; i++) {
-        Vector adjPos = vecAdd(pos, ADJ_OFFSETS[i]);
-        cnt += vecIsInBounds(pfield.size, adjPos);
-    }
-    return cnt;
-}
 int pfieldGetAdjCnt(const PlayerField& pfield, Vector pos, char symbol) {
     int cnt = 0;
     for (int i = 0; i < ADJ_OFFSET_CNT; i++) {
         Vector adjPos = vecAdd(pos, ADJ_OFFSETS[i]);
         cnt += vecIsInBounds(pfield.size, adjPos) && pfieldGet(pfield, adjPos) == symbol;
+    }
+    return cnt;
+}
+int pfieldGetCnt(const PlayerField& pfield, char symbol) {
+    int cnt = 0;
+    for (int row = 0; row < pfield.size.row; row++) {
+        for (int col = 0; col < pfield.size.col; col++) {
+            cnt += pfieldGet(pfield, {row, col}) == symbol;
+        }
     }
     return cnt;
 }

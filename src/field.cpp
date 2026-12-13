@@ -36,14 +36,6 @@ void fieldSet(const Field& field, Vector pos, bool bomb) {
     field.bombs[vecIndex(field.size, pos)] = bomb;
 }
 
-int fieldGetAdjCnt(const Field& field, Vector pos) {
-    int cnt = 0;
-    for (int i = 0; i < ADJ_OFFSET_CNT; i++) {
-        Vector adjPos = vecAdd(pos, ADJ_OFFSETS[i]);
-        cnt += vecIsInBounds(field.size, adjPos);
-    }
-    return cnt;
-}
 int fieldGetAdjCnt(const Field& field, Vector pos, bool bomb) {
     int cnt = 0;
     for (int i = 0; i < ADJ_OFFSET_CNT; i++) {

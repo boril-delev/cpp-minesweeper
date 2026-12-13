@@ -22,13 +22,14 @@ bool handleLine(Game& game) {
 
 int main() {
     Game game;
-    gameNew(game, FIELD_SETTINGS_NORMAL, 1);
+    gameNew(game, FIELD_SETTINGS_EASY, 5);
     while (true) {
         gamePrint(game, PLAYER_SETTINGS_DEFAULT);
         bool won = gameIsWon(game);
         bool lost = gameIsLost(game);
         if (won || lost) {
             std::cout << (lost ? "YOU LOST!" : "YOU WON!") << std::endl;
+            std::cout << std::endl;
             break;
         }
         bool continueGame = handleLine(game);

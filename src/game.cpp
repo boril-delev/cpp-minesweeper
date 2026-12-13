@@ -123,6 +123,7 @@ void gamePrint(const Game& game, const PlayerSettings& psettings) {
         }
         std::cout << std::endl;
     }
+    std::cout << "Bombs remaining: " << game.settings.bombCnt - pfieldGetCnt(game.pfield, 'f') << std::endl;
 }
 
 void openTileRecursively(Game& game, Vector pos, bool visited[]) {
