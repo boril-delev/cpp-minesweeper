@@ -34,12 +34,22 @@ bool lsExpect(const LineStream& ls, const char* pattern) {
 bool lsExpectEnd(const LineStream& ls) {
     return ls.line[ls.index] == '\0';
 }
+
 bool lsSkip(LineStream& ls, const char* pattern) {
     int len = matchLen(ls.line + ls.index, pattern);
     if (pattern[len] != '\0') {
         return false;
     }
     ls.index += len;
+    return true;
+}
+bool lsSkipSpace(LineStream& ls) {
+    if (ls.line[ls.index] != ' ') {
+        return false;
+    }
+    while (ls.line[ls.index] == ' ') {
+        ls.index++;
+    }
     return true;
 }
 

@@ -14,7 +14,7 @@ bool scanPos(LineStream& ls, Vector& pos) {
         return false;
     }
     
-    if (!lsSkip(ls, " ")) {
+    if (!lsSkipSpace(ls) && !lsExpectEnd(ls)) {
         std::cout << "Error: Expected a space after the row number." << '\n';
         return false;
     }
@@ -34,7 +34,10 @@ bool scanPos(LineStream& ls, Vector& pos) {
 }
 
 bool cmdGameFlagTile(LineStream& ls, Game& game) {
-    if (!lsSkip(ls, "f ")) {
+    if (!lsSkip(ls, "f")) {
+        return false;
+    }
+    if (!lsSkipSpace(ls) && !lsExpectEnd(ls)) {
         return false;
     }
 
@@ -42,6 +45,8 @@ bool cmdGameFlagTile(LineStream& ls, Game& game) {
     if (!scanPos(ls, pos)) {
         return true;
     }
+
+    lsSkipSpace(ls);
     if (!lsExpectEnd(ls)) {
         std::cout << "Error: Expected the end of the line after the column number." << std::endl;
         return true;
@@ -67,6 +72,8 @@ bool cmdGameOpenTile(LineStream& ls, Game& game) {
     if (!scanPos(ls, pos)) {
         return true;
     }
+
+    lsSkipSpace(ls);
     if (!lsExpectEnd(ls)) {
         std::cout << "Error: Expected the end of the line after the column number." << std::endl;
         return true;

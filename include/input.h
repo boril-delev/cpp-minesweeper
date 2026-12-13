@@ -13,8 +13,11 @@ void lsDel(LineStream& ls);
 bool lsExpect(const LineStream& ls, const char* pattern);
 // Returns true if the the following character in a stream is '\0'.
 bool lsExpectEnd(const LineStream& ls);
+
 // Returns the same as `lsExpect`. If it's true, it also moves the stream by the length of `pattern`.
 bool lsSkip(LineStream& ls, const char* pattern);
+// If the next character is not space, returns false. Otherwise, it moves past all consecutive spaces and returns true.
+bool lsSkipSpace(LineStream& ls);
 
 bool lsExpectInt(const LineStream& ls);
 // Reads an unsigned integer from a stream and stores it in `num`.
