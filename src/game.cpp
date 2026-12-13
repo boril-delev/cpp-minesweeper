@@ -162,6 +162,23 @@ void openTileRecursively(Game& game, Vector pos, bool visited[]) {
         }
     }
 }
+
+void openAdjTiles(Game& game, Vector pos);
+void openTile(Game& game, Vector pos) {
+    pfieldSet(game.pfield, pos, 'o');
+    int bombCnt = fieldGetAdjCnt(game.field, pos, true);
+    if (bombCnt == 0) {
+        openAdjTiles(game, pos);
+    }
+}
+void openAdjTiles(Game& game, Vector pos) {
+    for (int i = 0; i < ADJ_OFFSET_CNT; i++) {
+        Vector adjPos = vecAdd(pos, ADJ_OFFSETS[i]);
+        if (vecIsInBounds(game.settings.size, adjPos) && pfieldGet(game.pfield, adjPos) == 'c') {
+            openTile(game, adjPos);
+        }
+    }
+}
 int gameOpenTile(Game& game, Vector pos) {
     if (!vecIsInBounds(game.settings.size, pos)) {
         return ERR_GAME_TILE_OUTSIDE_FIELD;
@@ -173,11 +190,11 @@ int gameOpenTile(Game& game, Vector pos) {
     if (!fieldIsInitialized(game.field)) {
         fieldNew(game.field, game.settings, game.seed, pos);
     }
-    int index = vecIndex(game.settings.size, pos);
-    bool* visited = new bool[game.settings.size.row * game.settings.size.col]{};
-    visited[index] = true;
-    openTileRecursively(game, pos, visited);
-    delete[] visited;
+    if (symbol == 'c') {
+        openTile(game, pos);
+    } else if (symbol == 'o') {
+        openAdjTiles(game, pos);
+    }
     return ERR_NONE;
 }
 int gameFlagTile(Game& game, Vector pos) {
