@@ -29,6 +29,33 @@ void gameDel(Game& game) {
     }
 }
 
+bool gameIsWon(const Game& game) {
+    if (!fieldIsInitialized(game.field)) {
+        return false;
+    }
+    for (int row = 0; row < game.settings.size.row; row++) {
+        for (int col = 0; col < game.settings.size.col; col++) {
+            if (!fieldGet(game.field, {row, col}) && !pfieldIsOpened(pfieldGet(game.pfield, {row, col}))) {
+                return false;
+            }
+        }
+    }
+    return true;
+}
+bool gameIsLost(const Game& game) {
+    if (!fieldIsInitialized(game.field)) {
+        return false;
+    }
+    for (int row = 0; row < game.settings.size.row; row++) {
+        for (int col = 0; col < game.settings.size.col; col++) {
+            if (pfieldGet(game.pfield, {row, col}) == '#') {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
 int digitsCnt(int x) {
     int digitsCnt = 0;
     do {

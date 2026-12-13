@@ -26,3 +26,5 @@ void pfieldDel(PlayerField& pfield);
 
 char pfieldGet(const PlayerField& pfield, Vector pos);
 void pfieldSet(const PlayerField& pfield, Vector pos, char symbol);
+
+bool pfieldIsOpened(char tile);

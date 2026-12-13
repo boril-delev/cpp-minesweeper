@@ -14,6 +14,9 @@ struct Game {
 int gameNew(Game& game, const FieldSettings settings, unsigned long long seed);
 void gameDel(Game& game);
 
+bool gameIsWon(const Game& game);
+bool gameIsLost(const Game& game);
+
 void gamePrint(const Game& game, const PlayerSettings& psettings);
 
 // Returns `ERR_NONE`, `ERR_GAME_TILE_OUTSIDE_FIELD`, `ERR_GAME_OPENED_TILE_IS_FLAGGED` or `ERR_GAME_OPENED_TILE_IS_OPENED`.

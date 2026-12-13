@@ -16,17 +16,27 @@ bool handleLine(Game& game) {
         return true;
     }
     lsSkipSpace(ls);
-    cmdGameAny(ls, game);
+    bool continueGame = cmdGameAny(ls, game);
     lsDel(ls);
-    return true;
+    return continueGame;
 }
 
 int main() {
     Game game;
-    gameNew(game, FIELD_SETTINGS_NORMAL, 1);
-    gamePrint(game, PLAYER_SETTINGS_DEFAULT);
-    while (handleLine(game)) {
+    gameNew(game, FIELD_SETTINGS_EASY, 1);
+    while (true) {
         gamePrint(game, PLAYER_SETTINGS_DEFAULT);
+        bool won = gameIsWon(game);
+        bool lost = gameIsLost(game);
+        if (won || lost) {
+            std::cout << (lost ? "YOU LOST!" : "YOU WON!") << std::endl;
+            break;
+        }
+        bool continueGame = handleLine(game);
+        std::cout << std::endl;
+        if (!continueGame) {
+            break;
+        }
     }
     gameDel(game);
     return 0;
