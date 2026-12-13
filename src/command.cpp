@@ -94,6 +94,10 @@ bool cmdGameAny(LineStream& ls, Game& game) {
     if (cmdGameOpenTile(ls, game)) {
         return true;
     }
-    std::cout << "Error: Unknown command." << std::endl;
+    if (lsExpectEnd(ls)) {
+        std::cout << "Error: Empty input." << std::endl;
+    } else {
+        std::cout << "Error: Unknown command." << std::endl;
+    }
     return true;
 }
