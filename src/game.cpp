@@ -114,7 +114,7 @@ void gamePrint(const Game& game, const PlayerSettings& psettings) {
                 break;
             case 'o':
                 bool isBomb = fieldGet(game.field, pos);
-                int adjBombCnt = fieldGetAdjBombCnt(game.field, pos);
+                int adjBombCnt = fieldGetAdjCnt(game.field, pos, true);
                 displaySymbol = isBomb ? psettings.openBombSymbol : (adjBombCnt == 0 ? psettings.open0Symbol : adjBombCnt + '0');
                 break;
             }
@@ -125,6 +125,18 @@ void gamePrint(const Game& game, const PlayerSettings& psettings) {
     }
 }
 
+void gameOpenTiles0(Game& game, Vector pos) {
+    pfieldSet(game.pfield, pos, 'o');
+    if (fieldGetAdjCnt(game.field, pos, true) != 0) {
+        return;
+    }
+    for (int i = 0; i < ADJ_OFFSET_CNT; i++) {
+        Vector adjacentPos = vecAdd(pos, ADJ_OFFSETS[i]);
+        if (vecIsInBounds(game.settings.size, adjacentPos) && pfieldGet(game.pfield, adjacentPos) == 'c') {
+            gameOpenTiles0(game, adjacentPos);
+        }
+    }
+}
 int gameOpenTile(Game& game, Vector pos) {
     if (!vecIsInBounds(game.settings.size, pos)) {
         return ERR_GAME_TILE_OUTSIDE_FIELD;
@@ -139,7 +151,7 @@ int gameOpenTile(Game& game, Vector pos) {
     if (!fieldIsInitialized(game.field)) {
         fieldNew(game.field, game.settings, game.seed, pos);
     }
-    pfieldSet(game.pfield, pos, 'o');
+    gameOpenTiles0(game, pos);
     return ERR_NONE;
 }
 int gameFlagTile(Game& game, Vector pos) {

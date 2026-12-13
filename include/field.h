@@ -27,5 +27,5 @@ void fieldDel(Field& field);
 bool fieldGet(const Field& field, Vector pos);
 void fieldSet(const Field& field, Vector pos, bool bomb);
 
-// Returns the count of the adjacent bombs (0 - 8).
-int fieldGetAdjBombCnt(const Field& field, Vector pos);
+int fieldGetAdjCnt(const Field& field, Vector pos);
+int fieldGetAdjCnt(const Field& field, Vector pos, bool bomb);

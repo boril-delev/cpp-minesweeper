@@ -36,17 +36,19 @@ void fieldSet(const Field& field, Vector pos, bool bomb) {
     field.bombs[vecIndex(field.size, pos)] = bomb;
 }
 
-int fieldGetAdjBombCnt(const Field& field, Vector pos) {
-    const int ADJACENT_CNT = 8;
-    const Vector adjacentOffsets[8] = {
-        {-1, -1}, {-1,  0}, {-1,  1},
-        { 0, -1},           { 0,  1},
-        { 1, -1}, { 1,  0}, { 1,  1},
-    };
-    int bombCnt = 0;
-    for (int i = 0; i < ADJACENT_CNT; i++) {
-        Vector adjacentPos = vecAdd(pos, adjacentOffsets[i]);
-        bombCnt += vecIsInBounds(field.size, adjacentPos) && fieldGet(field, adjacentPos);
+int fieldGetAdjCnt(const Field& field, Vector pos) {
+    int cnt = 0;
+    for (int i = 0; i < ADJ_OFFSET_CNT; i++) {
+        Vector adjacentPos = vecAdd(pos, ADJ_OFFSETS[i]);
+        cnt += vecIsInBounds(field.size, adjacentPos);
     }
-    return bombCnt;
+    return cnt;
+}
+int fieldGetAdjCnt(const Field& field, Vector pos, bool bomb) {
+    int cnt = 0;
+    for (int i = 0; i < ADJ_OFFSET_CNT; i++) {
+        Vector adjacentPos = vecAdd(pos, ADJ_OFFSETS[i]);
+        cnt += vecIsInBounds(field.size, adjacentPos) && fieldGet(field, adjacentPos) == bomb;
+    }
+    return cnt;
 }

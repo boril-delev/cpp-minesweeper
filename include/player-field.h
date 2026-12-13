@@ -25,3 +25,6 @@ void pfieldDel(PlayerField& pfield);
 
 char pfieldGet(const PlayerField& pfield, Vector pos);
 void pfieldSet(const PlayerField& pfield, Vector pos, char symbol);
+
+int pfieldGetAdjCnt(const PlayerField& pfield, Vector pos);
+int pfieldGetAdjCnt(const PlayerField& pfield, Vector pos, char symbol);
