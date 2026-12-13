@@ -84,14 +84,14 @@ void printWithPadding(int x, int padding) {
 }
 void gamePrint(const Game& game, const PlayerSettings& psettings) {
     Vector sizeDigitsCnt = {digitsCnt(game.settings.size)};
-    printRepeat(' ', sizeDigitsCnt.row);
+    printRepeat(' ', sizeDigitsCnt.row + 1);
     std::cout << "|";
     for (int col = 0; col < game.settings.size.col; col++) {
-        printWithPadding(col + 1, sizeDigitsCnt.col);
         std::cout << " ";
+        printWithPadding(col + 1, sizeDigitsCnt.col);
     }
     std::cout << std::endl;
-    printRepeat('-', sizeDigitsCnt.row);
+    printRepeat('-', sizeDigitsCnt.row + 1);
     std::cout << "+";
     for (int col = 0; col < game.settings.size.col; col++) {
         printRepeat('-', sizeDigitsCnt.col);
@@ -99,7 +99,7 @@ void gamePrint(const Game& game, const PlayerSettings& psettings) {
     }
     std::cout << std::endl;
     for (int row = 0; row < game.settings.size.row; row++) {
-        printWithPadding(row + 1, sizeDigitsCnt.row);
+        printWithPadding(row + 1, sizeDigitsCnt.row + 1);
         std::cout << "|";
         for (int col = 0; col < game.settings.size.col; col++) {
             Vector pos = {row, col};
@@ -118,8 +118,8 @@ void gamePrint(const Game& game, const PlayerSettings& psettings) {
                 displaySymbol = isBomb ? psettings.openBombSymbol : (adjBombCnt == 0 ? psettings.open0Symbol : adjBombCnt + '0');
                 break;
             }
-            printWithPadding(displaySymbol, sizeDigitsCnt.col);
             std::cout << " ";
+            printWithPadding(displaySymbol, sizeDigitsCnt.col);
         }
         std::cout << std::endl;
     }
