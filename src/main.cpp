@@ -3,7 +3,6 @@
 #include "command.h"
 
 #include <iostream>
-#include <random>
 
 // Returns true if the game is to continue.
 bool handleLine(Game& game) {

@@ -3,10 +3,10 @@
 #include "vector.h"
 
 struct PlayerSettings {
-    char unopenedSymbol;
+    char closedSymbol;
     char flaggedSymbol;
-    char opened0Symbol;
-    char openedBombSymbol;
+    char open0Symbol;
+    char openBombSymbol;
 };
 
 const PlayerSettings PLAYER_SETTINGS_DEFAULT = {'.', '_', ' ', '#'};
@@ -14,10 +14,10 @@ const PlayerSettings PLAYER_SETTINGS_DEFAULT = {'.', '_', ' ', '#'};
 // The field as it is perceived by the player.
 struct PlayerField {
     Vector size;
-    // - '.' = unopened tile
+    // - '.' = closed tile
     // - 'F' = flagged tile
-    // - '0'-'8' = opened tile without a bomb; shows number of bombs around
-    // - '#' = opened tile with a bomb
+    // - '0'-'8' = open tile without a bomb; shows number of bombs around
+    // - '#' = open tile with a bomb
     char* symbols;
 };
 
@@ -27,4 +27,4 @@ void pfieldDel(PlayerField& pfield);
 char pfieldGet(const PlayerField& pfield, Vector pos);
 void pfieldSet(const PlayerField& pfield, Vector pos, char symbol);
 
-bool pfieldIsOpened(char tile);
+bool pfieldIsOpen(char tile);

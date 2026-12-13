@@ -35,7 +35,7 @@ bool gameIsWon(const Game& game) {
     }
     for (int row = 0; row < game.settings.size.row; row++) {
         for (int col = 0; col < game.settings.size.col; col++) {
-            if (!fieldGet(game.field, {row, col}) && !pfieldIsOpened(pfieldGet(game.pfield, {row, col}))) {
+            if (!fieldGet(game.field, {row, col}) && !pfieldIsOpen(pfieldGet(game.pfield, {row, col}))) {
                 return false;
             }
         }
@@ -104,16 +104,16 @@ void gamePrint(const Game& game, const PlayerSettings& psettings) {
             char displaySymbol = symbol;
             switch (symbol) {
             case '.':
-                displaySymbol = psettings.unopenedSymbol;
+                displaySymbol = psettings.closedSymbol;
                 break;
             case 'F':
                 displaySymbol = psettings.flaggedSymbol;
                 break;
             case '0':
-                displaySymbol = psettings.opened0Symbol;
+                displaySymbol = psettings.open0Symbol;
                 break;
             case '#':
-                displaySymbol = psettings.openedBombSymbol;
+                displaySymbol = psettings.openBombSymbol;
                 break;
             }
             printWithPadding(displaySymbol, sizeDigitsCnt.col);
@@ -129,10 +129,10 @@ int gameOpenTile(Game& game, Vector pos) {
     }
     char symbol = pfieldGet(game.pfield, pos);
     if (symbol == 'F') {
-        return ERR_GAME_OPENED_TILE_IS_FLAGGED;
+        return ERR_GAME_OPEN_TILE_IS_FLAGGED;
     }
     if (symbol != '.') {
-        return ERR_GAME_OPENED_TILE_IS_OPENED;
+        return ERR_GAME_OPEN_TILE_IS_OPEN;
     }
     if (!fieldIsInitialized(game.field)) {
         fieldNew(game.field, game.settings, game.seed, pos);
@@ -146,7 +146,7 @@ int gameFlagTile(Game& game, Vector pos) {
         return ERR_GAME_TILE_OUTSIDE_FIELD;
     }
     if (pfieldGet(game.pfield, pos) != '.') {
-        return ERR_GAME_FLAGGED_TILE_IS_OPENED;
+        return ERR_GAME_FLAGGED_TILE_IS_OPEN;
     }
     pfieldSet(game.pfield, pos, 'F');
     return ERR_NONE;

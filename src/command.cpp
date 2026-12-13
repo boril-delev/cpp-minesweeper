@@ -15,7 +15,7 @@ bool scanPos(LineStream& ls, Vector& pos) {
     }
     
     if (!lsSkipSpace(ls) && !lsExpectEnd(ls)) {
-        std::cout << "Error: Expected a space after the row number." << '\n';
+        std::cout << "Error: Expected a space after the row number." << std::endl;
         return false;
     }
     
@@ -56,7 +56,7 @@ bool cmdGameFlagTile(LineStream& ls, Game& game) {
     case ERR_GAME_TILE_OUTSIDE_FIELD:
         std::cout << "Error: The specified tile is outside the field." << std::endl;
         return true;
-    case ERR_GAME_FLAGGED_TILE_IS_OPENED:
+    case ERR_GAME_FLAGGED_TILE_IS_OPEN:
         std::cout << "Error: Cannot flag an already open tile." << std::endl;
         return true;
     }
@@ -83,10 +83,10 @@ bool cmdGameOpenTile(LineStream& ls, Game& game) {
     case ERR_GAME_TILE_OUTSIDE_FIELD:
         std::cout << "Error: The specified tile is outside the field." << std::endl;
         return true;
-    case ERR_GAME_OPENED_TILE_IS_FLAGGED:
+    case ERR_GAME_OPEN_TILE_IS_FLAGGED:
         std::cout << "Error: Cannot open a flagged tile." << std::endl;
         return true;
-    case ERR_GAME_OPENED_TILE_IS_OPENED:
+    case ERR_GAME_OPEN_TILE_IS_OPEN:
         std::cout << "Error: Cannot open an already open tile." << std::endl; // TODO: this should reveal the adjacent tiles
         return true;
     }

@@ -17,6 +17,6 @@ void pfieldSet(const PlayerField& pfield, Vector pos, char symbol) {
     pfield.symbols[vecIndex(pfield.size, pos)] = symbol;
 }
 
-bool pfieldIsOpened(char tile) {
+bool pfieldIsOpen(char tile) {
     return tile != '.' && tile != '#' && tile != 'F';
 }
