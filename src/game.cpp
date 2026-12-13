@@ -125,15 +125,39 @@ void gamePrint(const Game& game, const PlayerSettings& psettings) {
     }
 }
 
-void gameOpenTiles0(Game& game, Vector pos) {
+void openTileRecursively(Game& game, Vector pos, bool visited[]) {
+    char symbol = pfieldGet(game.pfield, pos);
     pfieldSet(game.pfield, pos, 'o');
-    if (fieldGetAdjCnt(game.field, pos, true) != 0) {
-        return;
-    }
-    for (int i = 0; i < ADJ_OFFSET_CNT; i++) {
-        Vector adjacentPos = vecAdd(pos, ADJ_OFFSETS[i]);
-        if (vecIsInBounds(game.settings.size, adjacentPos) && pfieldGet(game.pfield, adjacentPos) == 'c') {
-            gameOpenTiles0(game, adjacentPos);
+    int adjBombCnt = fieldGetAdjCnt(game.field, pos, true);
+    int adjNotBombCnt = fieldGetAdjCnt(game.field, pos, false);
+    int adjFlagCnt = pfieldGetAdjCnt(game.pfield, pos, 'f');
+    int adjOpenCnt = pfieldGetAdjCnt(game.pfield, pos, 'o');
+    if (symbol == 'c' && adjBombCnt == 0 || symbol == 'o' && adjFlagCnt == adjBombCnt && adjOpenCnt < adjNotBombCnt) {
+        // fist we visit the closed adjacent tiles
+        for (int i = 0; i < ADJ_OFFSET_CNT; i++) {
+            Vector adjPos = vecAdd(pos, ADJ_OFFSETS[i]);
+            if (!vecIsInBounds(game.settings.size, adjPos)) {
+                continue;
+            }
+            int adjIndex = vecIndex(game.settings.size, adjPos);
+            char adjSymbol = pfieldGet(game.pfield, adjPos);
+            if (!visited[adjIndex] && adjSymbol == 'c') {
+                visited[adjIndex] = true;
+                openTileRecursively(game, adjPos, visited);
+            }
+        }
+        // then we visit the open adjacent tiles
+        for (int i = 0; i < ADJ_OFFSET_CNT; i++) {
+            Vector adjPos = vecAdd(pos, ADJ_OFFSETS[i]);
+            if (!vecIsInBounds(game.settings.size, adjPos)) {
+                continue;
+            }
+            int adjIndex = vecIndex(game.settings.size, adjPos);
+            char adjSymbol = pfieldGet(game.pfield, adjPos);
+            if (!visited[adjIndex] && adjSymbol == 'o') {
+                visited[adjIndex] = true;
+                openTileRecursively(game, adjPos, visited);
+            }
         }
     }
 }
@@ -145,13 +169,14 @@ int gameOpenTile(Game& game, Vector pos) {
     if (symbol == 'f') {
         return ERR_GAME_OPEN_TILE_IS_FLAGGED;
     }
-    if (symbol == 'o') {
-        return ERR_GAME_OPEN_TILE_IS_OPEN;
-    }
     if (!fieldIsInitialized(game.field)) {
         fieldNew(game.field, game.settings, game.seed, pos);
     }
-    gameOpenTiles0(game, pos);
+    int index = vecIndex(game.settings.size, pos);
+    bool* visited = new bool[game.settings.size.row * game.settings.size.col]{};
+    visited[index] = true;
+    openTileRecursively(game, pos, visited);
+    delete[] visited;
     return ERR_NONE;
 }
 int gameFlagTile(Game& game, Vector pos) {

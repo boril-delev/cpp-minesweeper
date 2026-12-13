@@ -22,7 +22,7 @@ bool handleLine(Game& game) {
 
 int main() {
     Game game;
-    gameNew(game, FIELD_SETTINGS_EASY, 3);
+    gameNew(game, FIELD_SETTINGS_NORMAL, 1);
     while (true) {
         gamePrint(game, PLAYER_SETTINGS_DEFAULT);
         bool won = gameIsWon(game);

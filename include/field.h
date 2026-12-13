@@ -9,7 +9,7 @@ struct FieldSettings {
 
 const FieldSettings FIELD_SETTINGS_EASY   = {{ 9,  9},  10};
 const FieldSettings FIELD_SETTINGS_NORMAL = {{16, 16},  40};
-const FieldSettings FIELD_SETTINGS_HRAD   = {{16, 30},  99};
+const FieldSettings FIELD_SETTINGS_HARD   = {{16, 30},  99};
 const FieldSettings FIELD_SETTINGS_EXPERT = {{20, 30}, 130};
 
 

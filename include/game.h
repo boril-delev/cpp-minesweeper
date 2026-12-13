@@ -19,7 +19,7 @@ bool gameIsLost(const Game& game);
 
 void gamePrint(const Game& game, const PlayerSettings& psettings);
 
-// Returns `ERR_NONE`, `ERR_GAME_TILE_OUTSIDE_FIELD`, `ERR_GAME_OPEN_TILE_IS_FLAGGED` or `ERR_GAME_OPEN_TILE_IS_OPEN`.
+// Returns `ERR_NONE`, `ERR_GAME_TILE_OUTSIDE_FIELD` or `ERR_GAME_OPEN_TILE_IS_FLAGGED`.
 int gameOpenTile(Game& game, Vector pos);
 // Returns `ERR_NONE`, `ERR_GAME_TILE_OUTSIDE_FIELD` or `ERR_GAME_FLAGGED_TILE_IS_OPEN`.
 int gameFlagTile(Game& game, Vector pos);

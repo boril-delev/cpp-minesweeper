@@ -39,16 +39,16 @@ void fieldSet(const Field& field, Vector pos, bool bomb) {
 int fieldGetAdjCnt(const Field& field, Vector pos) {
     int cnt = 0;
     for (int i = 0; i < ADJ_OFFSET_CNT; i++) {
-        Vector adjacentPos = vecAdd(pos, ADJ_OFFSETS[i]);
-        cnt += vecIsInBounds(field.size, adjacentPos);
+        Vector adjPos = vecAdd(pos, ADJ_OFFSETS[i]);
+        cnt += vecIsInBounds(field.size, adjPos);
     }
     return cnt;
 }
 int fieldGetAdjCnt(const Field& field, Vector pos, bool bomb) {
     int cnt = 0;
     for (int i = 0; i < ADJ_OFFSET_CNT; i++) {
-        Vector adjacentPos = vecAdd(pos, ADJ_OFFSETS[i]);
-        cnt += vecIsInBounds(field.size, adjacentPos) && fieldGet(field, adjacentPos) == bomb;
+        Vector adjPos = vecAdd(pos, ADJ_OFFSETS[i]);
+        cnt += vecIsInBounds(field.size, adjPos) && fieldGet(field, adjPos) == bomb;
     }
     return cnt;
 }

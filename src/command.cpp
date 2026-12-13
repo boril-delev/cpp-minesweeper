@@ -86,9 +86,6 @@ bool cmdGameOpenTile(LineStream& ls, Game& game) {
     case ERR_GAME_OPEN_TILE_IS_FLAGGED:
         std::cout << "Error: Cannot open a flagged tile." << std::endl;
         return true;
-    case ERR_GAME_OPEN_TILE_IS_OPEN:
-        std::cout << "Error: Cannot open an already open tile." << std::endl; // TODO: this should reveal the adjacent tiles
-        return true;
     }
 
     return true;

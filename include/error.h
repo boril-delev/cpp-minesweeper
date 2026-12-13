@@ -18,8 +18,7 @@ const int ERR_GAME_TOO_MANY_BOMBS = 8;
 
 const int ERR_GAME_TILE_OUTSIDE_FIELD = 9;
 const int ERR_GAME_OPEN_TILE_IS_FLAGGED = 10;
-const int ERR_GAME_OPEN_TILE_IS_OPEN = 11;
-const int ERR_GAME_FLAGGED_TILE_IS_OPEN = 12;
+const int ERR_GAME_FLAGGED_TILE_IS_OPEN = 11;
 
 // Restrictions:
 
