@@ -14,10 +14,9 @@ const PlayerSettings PLAYER_SETTINGS_DEFAULT = {'.', '_', ' ', '#'};
 // The field as it is perceived by the player.
 struct PlayerField {
     Vector size;
-    // - '.' = closed tile
-    // - 'F' = flagged tile
-    // - '0'-'8' = open tile without a bomb; shows number of bombs around
-    // - '#' = open tile with a bomb
+    // - 'c' = closed tile
+    // - 'f' = flagged tile
+    // - 'o' = open tile
     char* symbols;
 };
 
@@ -26,5 +25,3 @@ void pfieldDel(PlayerField& pfield);
 
 char pfieldGet(const PlayerField& pfield, Vector pos);
 void pfieldSet(const PlayerField& pfield, Vector pos, char symbol);
-
-bool pfieldIsOpen(char tile);

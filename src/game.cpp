@@ -35,7 +35,8 @@ bool gameIsWon(const Game& game) {
     }
     for (int row = 0; row < game.settings.size.row; row++) {
         for (int col = 0; col < game.settings.size.col; col++) {
-            if (!fieldGet(game.field, {row, col}) && !pfieldIsOpen(pfieldGet(game.pfield, {row, col}))) {
+            Vector pos = {row, col};
+            if (!fieldGet(game.field, pos) && pfieldGet(game.pfield, pos) != 'o') {
                 return false;
             }
         }
@@ -48,7 +49,8 @@ bool gameIsLost(const Game& game) {
     }
     for (int row = 0; row < game.settings.size.row; row++) {
         for (int col = 0; col < game.settings.size.col; col++) {
-            if (pfieldGet(game.pfield, {row, col}) == '#') {
+            Vector pos = {row, col};
+            if (fieldGet(game.field, pos) && pfieldGet(game.pfield, pos) == 'o') {
                 return true;
             }
         }
@@ -72,12 +74,12 @@ void printRepeat(char c, int cnt) {
         std::cout << c;
     }
 }
-void printWithPadding(char x, int strLen) {
-    printRepeat(' ', strLen - 1);
+void printWithPadding(char x, int padding) {
+    printRepeat(' ', padding - 1);
     std::cout << x;
 }
-void printWithPadding(int x, int strLen) {
-    printRepeat(' ', strLen - digitsCnt(x));
+void printWithPadding(int x, int padding) {
+    printRepeat(' ', padding - digitsCnt(x));
     std::cout << x;
 }
 void gamePrint(const Game& game, const PlayerSettings& psettings) {
@@ -100,20 +102,20 @@ void gamePrint(const Game& game, const PlayerSettings& psettings) {
         printWithPadding(row + 1, sizeDigitsCnt.row);
         std::cout << "|";
         for (int col = 0; col < game.settings.size.col; col++) {
-            char symbol = pfieldGet(game.pfield, {row, col});
+            Vector pos = {row, col};
+            char symbol = pfieldGet(game.pfield, pos);
             char displaySymbol = symbol;
             switch (symbol) {
-            case '.':
+            case 'c':
                 displaySymbol = psettings.closedSymbol;
                 break;
-            case 'F':
+            case 'f':
                 displaySymbol = psettings.flaggedSymbol;
                 break;
-            case '0':
-                displaySymbol = psettings.open0Symbol;
-                break;
-            case '#':
-                displaySymbol = psettings.openBombSymbol;
+            case 'o':
+                bool isBomb = fieldGet(game.field, pos);
+                int adjBombCnt = fieldGetAdjBombCnt(game.field, pos);
+                displaySymbol = isBomb ? psettings.openBombSymbol : (adjBombCnt == 0 ? psettings.open0Symbol : adjBombCnt + '0');
                 break;
             }
             printWithPadding(displaySymbol, sizeDigitsCnt.col);
@@ -128,26 +130,26 @@ int gameOpenTile(Game& game, Vector pos) {
         return ERR_GAME_TILE_OUTSIDE_FIELD;
     }
     char symbol = pfieldGet(game.pfield, pos);
-    if (symbol == 'F') {
+    if (symbol == 'f') {
         return ERR_GAME_OPEN_TILE_IS_FLAGGED;
     }
-    if (symbol != '.') {
+    if (symbol == 'o') {
         return ERR_GAME_OPEN_TILE_IS_OPEN;
     }
     if (!fieldIsInitialized(game.field)) {
         fieldNew(game.field, game.settings, game.seed, pos);
     }
-    char newSymbol = fieldGetSymbol(game.field, pos);
-    pfieldSet(game.pfield, pos, newSymbol);
+    pfieldSet(game.pfield, pos, 'o');
     return ERR_NONE;
 }
 int gameFlagTile(Game& game, Vector pos) {
     if (!vecIsInBounds(game.settings.size, pos)) {
         return ERR_GAME_TILE_OUTSIDE_FIELD;
     }
-    if (pfieldGet(game.pfield, pos) != '.') {
+    char symbol = pfieldGet(game.pfield, pos);
+    if (symbol == 'o') {
         return ERR_GAME_FLAGGED_TILE_IS_OPEN;
     }
-    pfieldSet(game.pfield, pos, 'F');
+    pfieldSet(game.pfield, pos, symbol == 'f' ? 'c' : 'f');
     return ERR_NONE;
 }

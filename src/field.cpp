@@ -36,10 +36,7 @@ void fieldSet(const Field& field, Vector pos, bool bomb) {
     field.bombs[vecIndex(field.size, pos)] = bomb;
 }
 
-char fieldGetSymbol(const Field& field, Vector pos) {
-    if (fieldGet(field, pos)) {
-        return '#';
-    }
+int fieldGetAdjBombCnt(const Field& field, Vector pos) {
     const int ADJACENT_CNT = 8;
     const Vector adjacentOffsets[8] = {
         {-1, -1}, {-1,  0}, {-1,  1},
@@ -51,5 +48,5 @@ char fieldGetSymbol(const Field& field, Vector pos) {
         Vector adjacentPos = vecAdd(pos, adjacentOffsets[i]);
         bombCnt += vecIsInBounds(field.size, adjacentPos) && fieldGet(field, adjacentPos);
     }
-    return bombCnt + '0';
+    return bombCnt;
 }

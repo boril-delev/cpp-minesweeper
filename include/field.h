@@ -27,5 +27,5 @@ void fieldDel(Field& field);
 bool fieldGet(const Field& field, Vector pos);
 void fieldSet(const Field& field, Vector pos, bool bomb);
 
-// If the tile is a bomb, returns '#'. Otherwise, returns '0'-'8' depending on how many bombs are around it.
-char fieldGetSymbol(const Field& field, Vector pos);
+// Returns the count of the adjacent bombs (0 - 8).
+int fieldGetAdjBombCnt(const Field& field, Vector pos);
