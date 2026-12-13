@@ -6,6 +6,13 @@ void pfieldNew(PlayerField& pfield, Vector size) {
         pfield.symbols[i] = 'c';
     }
 }
+void pfieldNewCopy(PlayerField& pfield, const PlayerField& from) {
+    Vector size = from.size;
+    pfield = {size, new char[size.row * size.col]};
+    for (int i = 0; i < size.row * size.col; i++) {
+        pfield.symbols[i] = from.symbols[i];
+    }
+}
 void pfieldDel(PlayerField& pfield) {
     delete[] pfield.symbols;
 }

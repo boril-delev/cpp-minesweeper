@@ -12,19 +12,21 @@ bool scanPos(LineStream& ls, Vector& pos) {
     case ERR_LS_NUM_TOO_LARGE:
         std::cout << "Error: The row number is too large." << std::endl;
         return false;
-    }
-    
-    if (!lsSkipSpace(ls) && !lsExpectEnd(ls)) {
-        std::cout << "Error: Expected a space after the row number." << std::endl;
+    case ERR_LS_TRAIL_AFTER_NUM:
+        std::cout << "Error: Trailing characters after the row number." << std::endl;
         return false;
     }
+    lsSkipSpace(ls);
     
     switch (lsScanInt(ls, pos.col)) {
     case ERR_LS_NOT_A_NUM:
         std::cout << "Error: Expected a column number." << std::endl;
         return false;
     case ERR_LS_NUM_TOO_LARGE:
-        std::cout << "Error: The row number is too large." << std::endl;
+        std::cout << "Error: The column number is too large." << std::endl;
+        return false;
+    case ERR_LS_TRAIL_AFTER_NUM:
+        std::cout << "Error: Trailing characters after the column number." << std::endl;
         return false;
     }
 
@@ -33,21 +35,33 @@ bool scanPos(LineStream& ls, Vector& pos) {
     return true;
 }
 
+bool cmdGameHint(LineStream& ls, Game& game) {
+    if (!lsSkipWord(ls, "hint")) {
+        return false;
+    }
+    lsSkipSpace(ls);
+    
+    if (!lsIsAtEnd(ls)) {
+        std::cout << "Error: Expected the end of the line after \"hint\"." << std::endl;
+        return true;
+    }
+    
+    gameHint(game);
+    return true;
+}
 bool cmdGameFlagTile(LineStream& ls, Game& game) {
-    if (!lsSkip(ls, "f")) {
+    if (!lsSkipWord(ls, "f")) {
         return false;
     }
-    if (!lsSkipSpace(ls) && !lsExpectEnd(ls)) {
-        return false;
-    }
-
+    lsSkipSpace(ls);
+    
     Vector pos;
     if (!scanPos(ls, pos)) {
         return true;
     }
-
     lsSkipSpace(ls);
-    if (!lsExpectEnd(ls)) {
+
+    if (!lsIsAtEnd(ls)) {
         std::cout << "Error: Expected the end of the line after the column number." << std::endl;
         return true;
     }
@@ -64,7 +78,7 @@ bool cmdGameFlagTile(LineStream& ls, Game& game) {
     return true;
 }
 bool cmdGameOpenTile(LineStream& ls, Game& game) {
-    if (!lsExpectInt(ls)) {
+    if (!lsIsAtInt(ls)) {
         return false;
     }
 
@@ -72,9 +86,9 @@ bool cmdGameOpenTile(LineStream& ls, Game& game) {
     if (!scanPos(ls, pos)) {
         return true;
     }
-
     lsSkipSpace(ls);
-    if (!lsExpectEnd(ls)) {
+
+    if (!lsIsAtEnd(ls)) {
         std::cout << "Error: Expected the end of the line after the column number." << std::endl;
         return true;
     }
@@ -92,13 +106,17 @@ bool cmdGameOpenTile(LineStream& ls, Game& game) {
 }
 
 bool cmdGameAny(LineStream& ls, Game& game) {
+    lsSkipSpace(ls);
+    if (cmdGameHint(ls, game)) {
+        return true;
+    }
     if (cmdGameFlagTile(ls, game)) {
         return true;
     }
     if (cmdGameOpenTile(ls, game)) {
         return true;
     }
-    if (lsExpectEnd(ls)) {
+    if (lsIsAtEnd(ls)) {
         std::cout << "Error: Empty input." << std::endl;
     } else {
         std::cout << "Error: Unknown command." << std::endl;

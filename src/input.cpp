@@ -10,47 +10,11 @@ int lsNew(LineStream& ls) {
         delete[] line;
         return std::cin.eof() ? ERR_LS_UNEXPECTED_EOF : ERR_LS_LINE_TOO_LONG;
     }
-    ls = {line, 0};
+    ls = {line, line};
     return ERR_NONE;
 }
 void lsDel(LineStream& ls) {
     delete[] ls.line;
-}
-
-int matchLen(const char* input, const char* pattern) {
-    int index = 0;
-    while (input[index] != '\0' && pattern[index] != '\0') {
-        if (input[index] != pattern[index]) {
-            break;
-        }
-        index++;
-    }
-    return index;
-}
-bool lsExpect(const LineStream& ls, const char* pattern) {
-    int len = matchLen(ls.line + ls.index, pattern);
-    return pattern[len] == '\0';
-}
-bool lsExpectEnd(const LineStream& ls) {
-    return ls.line[ls.index] == '\0';
-}
-
-bool lsSkip(LineStream& ls, const char* pattern) {
-    int len = matchLen(ls.line + ls.index, pattern);
-    if (pattern[len] != '\0') {
-        return false;
-    }
-    ls.index += len;
-    return true;
-}
-bool lsSkipSpace(LineStream& ls) {
-    if (ls.line[ls.index] != ' ') {
-        return false;
-    }
-    while (ls.line[ls.index] == ' ') {
-        ls.index++;
-    }
-    return true;
 }
 
 bool isDigit(char c) {
@@ -59,26 +23,55 @@ bool isDigit(char c) {
 int toDigit(char c) {
     return c - '0';
 }
-bool lsExpectInt(const LineStream& ls) {
-    return isDigit(ls.line[ls.index]);
+
+bool lsIsAtEnd(const LineStream& ls) {
+    return *ls.cursor == '\0';
 }
+bool lsIsAtInt(const LineStream& ls) {
+    return isDigit(*ls.cursor);
+}
+
+bool lsSkipSpace(LineStream& ls) {
+    bool result = *ls.cursor == ' ';
+    while (*ls.cursor == ' ') {
+        ls.cursor++;
+    }
+    return result;
+}
+bool lsSkipWord(LineStream& ls, const char* word) {
+    char* cursorCopy = ls.cursor;
+    while (*cursorCopy != '\0' && *word != '\0') {
+        if (*cursorCopy != *word) {
+            break;
+        }
+        cursorCopy++;
+        word++;
+    }
+    if (*word == '\0' && (*cursorCopy == ' ' || *cursorCopy == '\0')) {
+        ls.cursor = cursorCopy;
+        return true;
+    }
+    return false;
+}
+
 int lsScanInt(LineStream& ls, int& num) {
-    if (!lsExpectInt(ls)) {
+    int result = 0;
+    bool overflow = false;
+    if (!lsIsAtInt(ls)) {
         return ERR_LS_NOT_A_NUM;
     }
-    int result = 0;
-    int err = ERR_NONE;
-    while (isDigit(ls.line[ls.index])) {
-        int newResult = result * 10 + toDigit(ls.line[ls.index]);
-        // overflow
-        if (result > newResult) {
-            err = ERR_LS_NUM_TOO_LARGE;
-        }
+    while (isDigit(*ls.cursor)) {
+        int newResult = result * 10 + toDigit(*ls.cursor);
+        overflow |= result > newResult;
         result = newResult;
-        ls.index++;
+        ls.cursor++;
     }
-    if (err == ERR_NONE) {
+    if (overflow) {
+        return ERR_LS_NUM_TOO_LARGE;
+    }
+    if (*ls.cursor == ' ' || *ls.cursor == '\0') {
         num = result;
+        return ERR_NONE;
     }
-    return err;
+    return ERR_LS_TRAIL_AFTER_NUM;
 }

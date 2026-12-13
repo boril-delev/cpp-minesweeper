@@ -23,3 +23,5 @@ void gamePrint(const Game& game, const PlayerSettings& psettings);
 int gameOpenTile(Game& game, Vector pos);
 // Returns `ERR_NONE`, `ERR_GAME_TILE_OUTSIDE_FIELD` or `ERR_GAME_FLAGGED_TILE_IS_OPEN`.
 int gameFlagTile(Game& game, Vector pos);
+
+void gameHint(Game& game);

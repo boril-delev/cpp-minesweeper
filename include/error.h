@@ -10,15 +10,16 @@ const int ERR_LS_LINE_TOO_LONG = 1;
 const int ERR_LS_UNEXPECTED_EOF = 2;
 const int ERR_LS_NOT_A_NUM = 3;
 const int ERR_LS_NUM_TOO_LARGE = 4;
+const int ERR_LS_TRAIL_AFTER_NUM = 5;
 
-const int ERR_GAME_SIZE_TOO_SMALL = 5;
-const int ERR_GAME_SIZE_TOO_LARGE = 6;
-const int ERR_GAME_TOO_FEW_BOMBS = 7;
-const int ERR_GAME_TOO_MANY_BOMBS = 8;
+const int ERR_GAME_SIZE_TOO_SMALL = 6;
+const int ERR_GAME_SIZE_TOO_LARGE = 7;
+const int ERR_GAME_TOO_FEW_BOMBS = 8;
+const int ERR_GAME_TOO_MANY_BOMBS = 9;
 
-const int ERR_GAME_TILE_OUTSIDE_FIELD = 9;
-const int ERR_GAME_OPEN_TILE_IS_FLAGGED = 10;
-const int ERR_GAME_FLAGGED_TILE_IS_OPEN = 11;
+const int ERR_GAME_TILE_OUTSIDE_FIELD = 10;
+const int ERR_GAME_OPEN_TILE_IS_FLAGGED = 11;
+const int ERR_GAME_FLAGGED_TILE_IS_OPEN = 12;
 
 // Restrictions:
 

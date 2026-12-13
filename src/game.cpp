@@ -208,3 +208,31 @@ int gameFlagTile(Game& game, Vector pos) {
     pfieldSet(game.pfield, pos, symbol == 'f' ? 'c' : 'f');
     return ERR_NONE;
 }
+
+void gameHint(Game& game) {
+    PlayerField oldPfield = game.pfield;
+    pfieldNewCopy(game.pfield, oldPfield);
+    for (int row = 0; row < game.settings.size.row; row++) {
+        for (int col = 0; col < game.settings.size.col; col++) {
+            Vector pos = {row, col};
+            if (pfieldGet(oldPfield, pos) != 'o') {
+                continue;
+            }
+            int adjBombCnt = fieldGetAdjCnt(game.field, pos, true);
+            int adjClosedCnt = pfieldGetAdjCnt(oldPfield, pos, 'c');
+            int adjFlaggedCnt = pfieldGetAdjCnt(oldPfield, pos, 'f');
+            if (adjBombCnt == adjFlaggedCnt) {
+                openAdjTiles(game, pos);
+            }
+            if (adjBombCnt == adjClosedCnt + adjFlaggedCnt) {
+                for (int i = 0; i < ADJ_OFFSET_CNT; i++) {
+                    Vector adjPos = vecAdd(pos, ADJ_OFFSETS[i]);
+                    if (vecIsInBounds(game.settings.size, adjPos) && pfieldGet(game.pfield, adjPos) == 'c') {
+                        pfieldSet(game.pfield, adjPos, 'f');
+                    }
+                }
+            }
+        }
+    }
+    pfieldDel(oldPfield);
+}

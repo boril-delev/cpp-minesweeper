@@ -14,7 +14,6 @@ bool handleLine(Game& game) {
         std::cout << "Error: The line exceeds " << MAX_LINE_LEN << " bytes." << std::endl;
         return true;
     }
-    lsSkipSpace(ls);
     bool continueGame = cmdGameAny(ls, game);
     lsDel(ls);
     return continueGame;
@@ -22,7 +21,7 @@ bool handleLine(Game& game) {
 
 int main() {
     Game game;
-    gameNew(game, FIELD_SETTINGS_EASY, 5);
+    gameNew(game, FIELD_SETTINGS_NORMAL, 5);
     while (true) {
         gamePrint(game, PLAYER_SETTINGS_DEFAULT);
         bool won = gameIsWon(game);

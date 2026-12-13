@@ -21,6 +21,7 @@ struct PlayerField {
 };
 
 void pfieldNew(PlayerField& pfield, Vector size);
+void pfieldNewCopy(PlayerField& pfield, const PlayerField& from);
 void pfieldDel(PlayerField& pfield);
 
 char pfieldGet(const PlayerField& pfield, Vector pos);
