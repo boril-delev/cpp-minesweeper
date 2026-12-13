@@ -15,6 +15,5 @@ int vecIndex(Vector size, Vector pos) {
     return size.col * pos.row + pos.col;
 }
 bool vecIsInBounds(Vector size, Vector pos) {
-    int index = vecIndex(size, pos);
-    return index >= 0 && index < size.row * size.col;
+    return pos.row >= 0 && pos.col >= 0 && pos.row < size.row && pos.col < size.col;
 }
