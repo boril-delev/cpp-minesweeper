@@ -64,7 +64,7 @@ void stateTransition(State& state, int newStateId) {
 void stateNew(State& state) {
     stateTransition(state, STATE_MENU);
 }
-void stateDel(State& state) {}
+void stateDel(State& /*state*/) {}
 
 void execCmdMenu(LineStream& ls, State& state) {
     switch (cmdHelp(ls)) {
