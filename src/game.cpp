@@ -126,7 +126,6 @@ void gamePrint(const Game& game, const PlayerSettings& psettings) {
         std::cout << std::endl;
     }
     std::cout << "Bombs remaining: " << game.settings.bombCnt - pfieldGetCnt(game.pfield, 'f') << std::endl;
-    std::cout << std::endl;
 }
 
 void openAdjTiles(Game& game, Vector pos);

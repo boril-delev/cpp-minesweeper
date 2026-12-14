@@ -5,6 +5,30 @@
 
 #include <iostream>
 
+void printTitle(const char* title) {
+    const int SEPARATOR_LEN = 40;
+    int len = 0;
+    while (title[len] != '\0') {
+        len++;
+    }
+    int padding = (SEPARATOR_LEN - len) / 2;
+
+    for (int i = 0; i < SEPARATOR_LEN; i++) {
+        std::cout << "-";
+    }
+    std::cout << std::endl;
+
+    for (int i = 0; i < padding; i++) {
+        std::cout << " ";
+    }
+    std::cout << title << std::endl;
+
+    for (int i = 0; i < SEPARATOR_LEN; i++) {
+        std::cout << "-";
+    }
+    std::cout << std::endl;
+}
+
 bool gameIsInitialized(int stateId) {
     return stateId == STATE_GAME || stateId == STATE_GAME_OVER;
 }
@@ -18,28 +42,52 @@ void stateTransition(State& state, int newStateId) {
     }
     switch (newStateId) {
     case STATE_MENU:
-        // TODO: greet message
+        printTitle("MENU");
+        std::cout << "Type \"help\" for help or \"quit\" to quit." << std::endl;
         break;
     case STATE_GAME:
+        printTitle("NEW GAME");
         gamePrint(state.game, state.psettings);
-        // TODO: greet message
+        std::cout << "Type \"help\" for help or \"quit\" to quit." << std::endl;
+        std::cout << std::endl;
         break;
     case STATE_GAME_OVER:
         gamePrint(state.game, state.psettings);
-        // TODO: greet message
+        std::cout << std::endl;
+        printTitle(state.victory ? "YOU WON!" : "YOU LOST!");
+        std::cout << "Type \"help\" for help or \"quit\" to quit." << std::endl;
         break;
     }
     state.id = newStateId;
 }
 
+void stateNew(State& state) {
+    stateTransition(state, STATE_MENU);
+}
+void stateDel(State& state) {}
+
 void execCmdMenu(LineStream& ls, State& state) {
-    switch (cmdMenuNewGame(ls, state.fsettings, state.seed)) {
+    switch (cmdHelp(ls)) {
+    case CMD_STATUS_SUCCESS:
+        std::cout << std::endl;
+        cmdPrintInfoLine("Here is a list of the available commands:");
+        cmdPrintInfoLine("");
+        cmdPrintInfoHelp();
+        cmdPrintInfoLine("");
+        cmdPrintInfoQuit();
+        cmdPrintInfoLine("");
+        cmdPrintInfoNewGame();
+        std::cout << std::endl;
+    case CMD_STATUS_FAIL:
+        return;
+    }
+    switch (cmdNewGame(ls, state.fsettings, state.seed)) {
     case CMD_STATUS_SUCCESS:
         stateTransition(state, STATE_GAME);
     case CMD_STATUS_FAIL:
         return;
     }
-    switch (cmdMenuQuit(ls)) {
+    switch (cmdQuit(ls)) {
     case CMD_STATUS_SUCCESS:
         stateTransition(state, STATE_QUIT);
     case CMD_STATUS_FAIL:
@@ -54,16 +102,38 @@ void execCmdMenu(LineStream& ls, State& state) {
 
 void execCmdGame(LineStream& ls, State& state, bool& printGame) {
     printGame = false;
-    if (cmdGameHint(ls, state.game) != CMD_STATUS_WRONG_CMD) {
-        printGame = true;
+    switch (cmdHelp(ls)) {
+    case CMD_STATUS_SUCCESS:
+        std::cout << std::endl;
+        cmdPrintInfoLine("Here is a list of the available commands:");
+        cmdPrintInfoLine("");
+        cmdPrintInfoHelp();
+        cmdPrintInfoLine("");
+        cmdPrintInfoQuit();
+        cmdPrintInfoLine("");
+        cmdPrintInfoMenu();
+        cmdPrintInfoLine("");
+        cmdPrintInfoGameRestart();
+        cmdPrintInfoLine("");
+        cmdPrintInfoGameOpenTile();
+        cmdPrintInfoLine("");
+        cmdPrintInfoGameFlagTile();
+        cmdPrintInfoLine("");
+        cmdPrintInfoGameHint();
+        std::cout << std::endl;
+    case CMD_STATUS_FAIL:
         return;
     }
-    if (cmdGameFlagTile(ls, state.game) != CMD_STATUS_WRONG_CMD) {
-        printGame = true;
+    switch (cmdQuit(ls)) {
+    case CMD_STATUS_SUCCESS:
+        stateTransition(state, STATE_QUIT);
+    case CMD_STATUS_FAIL:
         return;
     }
-    if (cmdGameOpenTile(ls, state.game) != CMD_STATUS_WRONG_CMD) {
-        printGame = true;
+    switch (cmdMenu(ls)) {
+    case CMD_STATUS_SUCCESS:
+        stateTransition(state, STATE_MENU);
+    case CMD_STATUS_FAIL:
         return;
     }
     switch (cmdGameRestart(ls, state.game, state.fsettings, state.seed)) {
@@ -72,16 +142,16 @@ void execCmdGame(LineStream& ls, State& state, bool& printGame) {
     case CMD_STATUS_FAIL:
         return;
     }
-    switch (cmdGameMenu(ls)) {
-    case CMD_STATUS_SUCCESS:
-        stateTransition(state, STATE_MENU);
-    case CMD_STATUS_FAIL:
+    if (cmdGameOpenTile(ls, state.game) != CMD_STATUS_WRONG_CMD) {
+        printGame = true;
         return;
     }
-    switch (cmdGameQuit(ls)) {
-    case CMD_STATUS_SUCCESS:
-        stateTransition(state, STATE_QUIT);
-    case CMD_STATUS_FAIL:
+    if (cmdGameFlagTile(ls, state.game) != CMD_STATUS_WRONG_CMD) {
+        printGame = true;
+        return;
+    }
+    if (cmdGameHint(ls, state.game) != CMD_STATUS_WRONG_CMD) {
+        printGame = true;
         return;
     }
     if (lsIsAtEnd(ls)) {
@@ -97,32 +167,48 @@ void afterCmdGame(State& state, bool printGame) {
     bool won = gameIsWon(state.game);
     bool lost = gameIsLost(state.game);
     if (won || lost) {
+        state.victory = !lost;
         stateTransition(state, STATE_GAME_OVER);
-        std::cout << (lost ? "YOU LOST!" : "YOU WON!") << std::endl;
-        std::cout << std::endl;
         return;
     }
     if (printGame) {
         gamePrint(state.game, PLAYER_SETTINGS_DEFAULT);
+        std::cout << std::endl;
     }
 }
 
 void execCmdGameOver(LineStream& ls, State& state) {
-    switch (cmdGameRestart(ls, state.game, state.fsettings, state.seed)) {
+    switch (cmdHelp(ls)) {
     case CMD_STATUS_SUCCESS:
-        stateTransition(state, STATE_GAME);
+        std::cout << std::endl;
+        cmdPrintInfoLine("Here is a list of the available commands:");
+        cmdPrintInfoLine("");
+        cmdPrintInfoHelp();
+        cmdPrintInfoLine("");
+        cmdPrintInfoQuit();
+        cmdPrintInfoLine("");
+        cmdPrintInfoMenu();
+        cmdPrintInfoLine("");
+        cmdPrintInfoGameRestart();
+        std::cout << std::endl;
     case CMD_STATUS_FAIL:
         return;
     }
-    switch (cmdGameMenu(ls)) {
+    switch (cmdQuit(ls)) {
+    case CMD_STATUS_SUCCESS:
+        stateTransition(state, STATE_QUIT);
+    case CMD_STATUS_FAIL:
+        return;
+    }
+    switch (cmdMenu(ls)) {
     case CMD_STATUS_SUCCESS:
         stateTransition(state, STATE_MENU);
     case CMD_STATUS_FAIL:
         return;
     }
-    switch (cmdGameQuit(ls)) {
+    switch (cmdGameRestart(ls, state.game, state.fsettings, state.seed)) {
     case CMD_STATUS_SUCCESS:
-        stateTransition(state, STATE_QUIT);
+        stateTransition(state, STATE_GAME);
     case CMD_STATUS_FAIL:
         return;
     }
