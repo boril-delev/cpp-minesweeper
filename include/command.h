@@ -1,6 +1,6 @@
 #pragma once
 
-#include "input.h"
+#include "line-stream.h"
 #include "game.h"
 
 const int CMD_STATUS_SUCCESS = 0;

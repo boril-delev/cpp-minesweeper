@@ -1,4 +1,4 @@
-#include "input.h"
+#include "line-stream.h"
 #include "error.h"
 
 #include <iostream>

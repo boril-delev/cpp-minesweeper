@@ -1,7 +1,7 @@
 #include "state.h"
 #include "command.h"
 #include "error.h"
-#include "input.h"
+#include "line-stream.h"
 
 #include <iostream>
 
