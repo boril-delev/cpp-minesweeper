@@ -128,43 +128,6 @@ void gamePrint(const Game& game, const PlayerSettings& psettings) {
     std::cout << std::endl;
 }
 
-void openTileRecursively(Game& game, Vector pos, bool visited[]) {
-    char symbol = pfieldGet(game.pfield, pos);
-    pfieldSet(game.pfield, pos, 'o');
-    int adjBombCnt = fieldGetAdjCnt(game.field, pos, true);
-    int adjNotBombCnt = fieldGetAdjCnt(game.field, pos, false);
-    int adjFlagCnt = pfieldGetAdjCnt(game.pfield, pos, 'f');
-    int adjOpenCnt = pfieldGetAdjCnt(game.pfield, pos, 'o');
-    if (symbol == 'c' && adjBombCnt == 0 || symbol == 'o' && adjFlagCnt == adjBombCnt && adjOpenCnt < adjNotBombCnt) {
-        // fist we visit the closed adjacent tiles
-        for (int i = 0; i < ADJ_OFFSET_CNT; i++) {
-            Vector adjPos = vecAdd(pos, ADJ_OFFSETS[i]);
-            if (!vecIsInBounds(game.settings.size, adjPos)) {
-                continue;
-            }
-            int adjIndex = vecIndex(game.settings.size, adjPos);
-            char adjSymbol = pfieldGet(game.pfield, adjPos);
-            if (!visited[adjIndex] && adjSymbol == 'c') {
-                visited[adjIndex] = true;
-                openTileRecursively(game, adjPos, visited);
-            }
-        }
-        // then we visit the open adjacent tiles
-        for (int i = 0; i < ADJ_OFFSET_CNT; i++) {
-            Vector adjPos = vecAdd(pos, ADJ_OFFSETS[i]);
-            if (!vecIsInBounds(game.settings.size, adjPos)) {
-                continue;
-            }
-            int adjIndex = vecIndex(game.settings.size, adjPos);
-            char adjSymbol = pfieldGet(game.pfield, adjPos);
-            if (!visited[adjIndex] && adjSymbol == 'o') {
-                visited[adjIndex] = true;
-                openTileRecursively(game, adjPos, visited);
-            }
-        }
-    }
-}
-
 void openAdjTiles(Game& game, Vector pos);
 void openTile(Game& game, Vector pos) {
     pfieldSet(game.pfield, pos, 'o');
@@ -195,7 +158,11 @@ int gameOpenTile(Game& game, Vector pos) {
     if (symbol == 'c') {
         openTile(game, pos);
     } else if (symbol == 'o') {
-        openAdjTiles(game, pos);
+        int bombCnt = fieldGetAdjCnt(game.field, pos, true);
+        int flagCnt = pfieldGetAdjCnt(game.pfield, pos, 'f');
+        if (flagCnt == bombCnt) {
+            openAdjTiles(game, pos);
+        }
     }
     return ERR_NONE;
 }

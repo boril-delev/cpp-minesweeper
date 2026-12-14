@@ -4,11 +4,12 @@
 #include "input.h"
 
 #include <iostream>
+#include <chrono>
 
 void execCmdMenu(LineStream& ls, State& state) {
-    switch (cmdMenuNewGame(ls)) {
+    switch (cmdMenuNewGame(ls, state.fsettings)) {
     case CMD_STATUS_SUCCESS:
-        state.id = STATE_NEW_GAME;
+        state.id = STATE_GAME;
     case CMD_STATUS_FAIL:
         return;
     }
@@ -23,12 +24,6 @@ void execCmdMenu(LineStream& ls, State& state) {
     } else {
         std::cout << "Error: Unknown command." << std::endl;
     }
-}
-
-void execCmdNewGame(LineStream& ls, State& state) {
-    state.id = STATE_GAME;
-    state.fsettings = FIELD_SETTINGS_NORMAL;
-    // TODO: implement
 }
 
 void execCmdGame(LineStream& ls, State& state) {
@@ -86,9 +81,6 @@ void execCmdFromLs(LineStream& ls, State& state) {
     case STATE_MENU:
         execCmdMenu(ls, state);
         break;
-    case STATE_NEW_GAME:
-        execCmdNewGame(ls, state);
-        break;
     case STATE_GAME:
         execCmdGame(ls, state);
         afterCmdGame(state);
@@ -107,11 +99,8 @@ void execCmdFromLs(LineStream& ls, State& state) {
         case STATE_MENU:
             // TODO: greet message
             break;
-        case STATE_NEW_GAME:
-            // TODO: greet message
-            break;
         case STATE_GAME:
-            gameNew(state.game, state.fsettings, 1);
+            gameNew(state.game, state.fsettings, std::chrono::steady_clock::now().time_since_epoch().count());
             gamePrint(state.game, state.psettings);
             // TODO: greet message
             break;

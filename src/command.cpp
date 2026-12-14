@@ -47,8 +47,41 @@ int oneWordCmd(LineStream& ls, const char* word) {
     return CMD_STATUS_SUCCESS;
 }
 
-int cmdMenuNewGame(LineStream& ls) {
-    return oneWordCmd(ls, "newgame");
+int cmdMenuNewGame(LineStream& ls, FieldSettings& fsettings) {
+    if (!lsSkipWord(ls, "newgame")) {
+        return CMD_STATUS_WRONG_CMD;
+    }
+    lsSkipSpace(ls);
+
+    bool validOption = false;
+    if (lsSkipWord(ls, "easy")) {
+        fsettings = FIELD_SETTINGS_EASY;
+        validOption = true;
+    }
+    if (lsSkipWord(ls, "normal")) {
+        fsettings = FIELD_SETTINGS_NORMAL;
+        validOption = true;
+    }
+    if (lsSkipWord(ls, "hard")) {
+        fsettings = FIELD_SETTINGS_HARD;
+        validOption = true;
+    }
+    if (lsSkipWord(ls, "expert")) {
+        fsettings = FIELD_SETTINGS_HARD;
+        validOption = true;
+    }
+    
+    if (!validOption) {
+        std::cout << "Expected \"easy\", \"normal\", \"hard\" or \"expert\" after \"newgame\"." << std::endl;
+        return CMD_STATUS_FAIL;
+    }
+    lsSkipSpace(ls);
+
+    if (!lsIsAtEnd(ls)) {
+        std::cout << "Error: Expected the end of the line after the game type." << std::endl;
+        return CMD_STATUS_FAIL;
+    }
+    return CMD_STATUS_SUCCESS;
 }
 int cmdMenuQuit(LineStream& ls) {
     return oneWordCmd(ls, "quit");

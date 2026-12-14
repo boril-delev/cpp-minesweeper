@@ -5,9 +5,8 @@
 
 const int STATE_QUIT = 0;
 const int STATE_MENU = 1;
-const int STATE_NEW_GAME = 2;
-const int STATE_GAME = 3;
-const int STATE_GAME_OVER = 4;
+const int STATE_GAME = 2;
+const int STATE_GAME_OVER = 3;
 
 struct State {
     int id = STATE_MENU;
