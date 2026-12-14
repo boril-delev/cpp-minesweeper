@@ -10,7 +10,7 @@ void pfieldNew(PlayerField& pfield, Vector size) {
         }
     }
 }
-void pfieldNewCopy(PlayerField& pfield, const PlayerField& from) {
+void pfieldNewCopy(PlayerField& pfield, PlayerField from) {
     pfield.size = from.size;
     pfield.symbols = new char*[pfield.size.row];
     for (int row = 0; row < pfield.size.row; row++) {
@@ -27,7 +27,7 @@ void pfieldDel(PlayerField& pfield) {
     delete[] pfield.symbols;
 }
 
-int pfieldGetAdjCnt(const PlayerField& pfield, Vector pos, char symbol) {
+int pfieldGetAdjCnt(PlayerField pfield, Vector pos, char symbol) {
     int cnt = 0;
     for (int i = 0; i < ADJ_OFFSET_CNT; i++) {
         Vector adjPos = vecAdd(pos, ADJ_OFFSETS[i]);
@@ -35,7 +35,7 @@ int pfieldGetAdjCnt(const PlayerField& pfield, Vector pos, char symbol) {
     }
     return cnt;
 }
-int pfieldGetCnt(const PlayerField& pfield, char symbol) {
+int pfieldGetCnt(PlayerField pfield, char symbol) {
     int cnt = 0;
     for (int row = 0; row < pfield.size.row; row++) {
         for (int col = 0; col < pfield.size.col; col++) {

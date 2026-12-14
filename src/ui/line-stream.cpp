@@ -24,10 +24,10 @@ int toDigit(char c) {
     return c - '0';
 }
 
-bool lsIsAtEnd(const LineStream& ls) {
+bool lsIsAtEnd(LineStream ls) {
     return *ls.cursor == '\0';
 }
-bool lsIsAtInt(const LineStream& ls) {
+bool lsIsAtInt(LineStream ls) {
     return isDigit(*ls.cursor);
 }
 

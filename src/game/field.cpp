@@ -2,7 +2,7 @@
 
 #include <random>
 
-bool fieldIsInitialized(const Field& field) {
+bool fieldIsInitialized(Field field) {
     return field.bombs != nullptr;
 }
 
@@ -12,7 +12,7 @@ Vector pickRandomPos(Vector size, std::mt19937& rng) {
     return {row, col};
 }
 
-void fieldNew(Field& field, const FieldSettings& settings, unsigned long long seed, Vector clickPos) {
+void fieldNew(Field& field, FieldSettings settings, unsigned long long seed, Vector clickPos) {
     field.size = settings.size;
     field.bombs = new bool*[field.size.row];
     for (int row = 0; row < field.size.row; row++) {
@@ -39,7 +39,7 @@ void fieldDel(Field& field) {
     delete[] field.bombs;
 }
 
-int fieldGetAdjCnt(const Field& field, Vector pos, bool bomb) {
+int fieldGetAdjCnt(Field field, Vector pos, bool bomb) {
     int cnt = 0;
     for (int i = 0; i < ADJ_OFFSET_CNT; i++) {
         Vector adjPos = vecAdd(pos, ADJ_OFFSETS[i]);

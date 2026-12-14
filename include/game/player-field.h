@@ -21,10 +21,10 @@ struct PlayerField {
 };
 
 void pfieldNew(PlayerField& pfield, Vector size);
-void pfieldNewCopy(PlayerField& pfield, const PlayerField& from);
+void pfieldNewCopy(PlayerField& pfield, PlayerField from);
 void pfieldDel(PlayerField& pfield);
 
 // Returns the number of tiles around `pos` whose symbol is equal to `symbol`.
-int pfieldGetAdjCnt(const PlayerField& pfield, Vector pos, char symbol);
+int pfieldGetAdjCnt(PlayerField pfield, Vector pos, char symbol);
 // Returns the number of tiles on the field whose symbol is equal to `symbol`.
-int pfieldGetCnt(const PlayerField& pfield, char symbol);
+int pfieldGetCnt(PlayerField pfield, char symbol);

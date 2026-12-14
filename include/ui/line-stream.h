@@ -12,8 +12,8 @@ struct LineStream {
 int lsNew(LineStream& ls);
 void lsDel(LineStream& ls);
 
-bool lsIsAtEnd(const LineStream& ls);
-bool lsIsAtInt(const LineStream& ls);
+bool lsIsAtEnd(LineStream ls);
+bool lsIsAtInt(LineStream ls);
 
 // Returns `false` if the next character is not `' '`.
 // Otherwise it moves `ls` until it reaches a character which is not `' '` and returns `true`.

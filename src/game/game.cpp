@@ -3,7 +3,7 @@
 
 #include <iostream>
 
-int gameNew(Game& game, const FieldSettings settings, unsigned long long seed) {
+int gameNew(Game& game, FieldSettings settings, unsigned long long seed) {
     if (settings.size.row < MIN_FIELD_SIZE.row || settings.size.col < MIN_FIELD_SIZE.col) {
         return ERR_GAME_SIZE_TOO_SMALL;
     }
@@ -30,7 +30,7 @@ void gameDel(Game& game) {
     }
 }
 
-bool gameIsWon(const Game& game) {
+bool gameIsWon(Game game) {
     if (!fieldIsInitialized(game.field)) {
         return false;
     }
@@ -43,7 +43,7 @@ bool gameIsWon(const Game& game) {
     }
     return true;
 }
-bool gameIsLost(const Game& game) {
+bool gameIsLost(Game game) {
     if (!fieldIsInitialized(game.field)) {
         return false;
     }
@@ -81,7 +81,7 @@ void printWithPadding(int x, int padding) {
     printRepeat(' ', padding - digitsCnt(x));
     std::cout << x;
 }
-void gamePrint(const Game& game, const PlayerSettings& psettings) {
+void gamePrint(Game game, PlayerSettings psettings) {
     Vector sizeDigitsCnt = {digitsCnt(game.settings.size)};
     std::cout << "Field:" << std::endl;
 
