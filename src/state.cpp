@@ -4,18 +4,44 @@
 #include "input.h"
 
 #include <iostream>
-#include <chrono>
+
+bool gameIsInitialized(int stateId) {
+    return stateId == STATE_GAME || stateId == STATE_GAME_OVER;
+}
+
+void stateTransition(State& state, int newStateId) {
+    if (gameIsInitialized(state.id) && !gameIsInitialized(newStateId)) {
+        gameDel(state.game);
+    }
+    if (!gameIsInitialized(state.id) && gameIsInitialized(newStateId)) {
+        gameNew(state.game, state.fsettings, state.seed);
+    }
+    switch (newStateId) {
+    case STATE_MENU:
+        // TODO: greet message
+        break;
+    case STATE_GAME:
+        gamePrint(state.game, state.psettings);
+        // TODO: greet message
+        break;
+    case STATE_GAME_OVER:
+        gamePrint(state.game, state.psettings);
+        // TODO: greet message
+        break;
+    }
+    state.id = newStateId;
+}
 
 void execCmdMenu(LineStream& ls, State& state) {
-    switch (cmdMenuNewGame(ls, state.fsettings)) {
+    switch (cmdMenuNewGame(ls, state.fsettings, state.seed)) {
     case CMD_STATUS_SUCCESS:
-        state.id = STATE_GAME;
+        stateTransition(state, STATE_GAME);
     case CMD_STATUS_FAIL:
         return;
     }
     switch (cmdMenuQuit(ls)) {
     case CMD_STATUS_SUCCESS:
-        state.id = STATE_QUIT;
+        stateTransition(state, STATE_QUIT);
     case CMD_STATUS_FAIL:
         return;
     }
@@ -26,19 +52,35 @@ void execCmdMenu(LineStream& ls, State& state) {
     }
 }
 
-void execCmdGame(LineStream& ls, State& state) {
+void execCmdGame(LineStream& ls, State& state, bool& printGame) {
+    printGame = false;
     if (cmdGameHint(ls, state.game) != CMD_STATUS_WRONG_CMD) {
+        printGame = true;
         return;
     }
     if (cmdGameFlagTile(ls, state.game) != CMD_STATUS_WRONG_CMD) {
+        printGame = true;
         return;
     }
     if (cmdGameOpenTile(ls, state.game) != CMD_STATUS_WRONG_CMD) {
+        printGame = true;
+        return;
+    }
+    switch (cmdGameRestart(ls, state.game, state.fsettings, state.seed)) {
+    case CMD_STATUS_SUCCESS:
+        stateTransition(state, STATE_GAME);
+    case CMD_STATUS_FAIL:
+        return;
+    }
+    switch (cmdGameMenu(ls)) {
+    case CMD_STATUS_SUCCESS:
+        stateTransition(state, STATE_MENU);
+    case CMD_STATUS_FAIL:
         return;
     }
     switch (cmdGameQuit(ls)) {
     case CMD_STATUS_SUCCESS:
-        state.id = STATE_QUIT;
+        stateTransition(state, STATE_QUIT);
     case CMD_STATUS_FAIL:
         return;
     }
@@ -48,23 +90,39 @@ void execCmdGame(LineStream& ls, State& state) {
         std::cout << "Error: Unknown command." << std::endl;
     }
 }
-void afterCmdGame(State& state) {
-    if (state.id == STATE_GAME) {
+void afterCmdGame(State& state, bool printGame) {
+    if (state.id != STATE_GAME) {
+        return;
+    }
+    bool won = gameIsWon(state.game);
+    bool lost = gameIsLost(state.game);
+    if (won || lost) {
+        stateTransition(state, STATE_GAME_OVER);
+        std::cout << (lost ? "YOU LOST!" : "YOU WON!") << std::endl;
+        std::cout << std::endl;
+        return;
+    }
+    if (printGame) {
         gamePrint(state.game, PLAYER_SETTINGS_DEFAULT);
-        bool won = gameIsWon(state.game);
-        bool lost = gameIsLost(state.game);
-        if (won || lost) {
-            std::cout << (lost ? "YOU LOST!" : "YOU WON!") << std::endl;
-            std::cout << std::endl;
-            state.id = STATE_GAME_OVER;
-        }
     }
 }
 
 void execCmdGameOver(LineStream& ls, State& state) {
-    switch (cmdMenuQuit(ls)) {
+    switch (cmdGameRestart(ls, state.game, state.fsettings, state.seed)) {
     case CMD_STATUS_SUCCESS:
-        state.id = STATE_QUIT;
+        stateTransition(state, STATE_GAME);
+    case CMD_STATUS_FAIL:
+        return;
+    }
+    switch (cmdGameMenu(ls)) {
+    case CMD_STATUS_SUCCESS:
+        stateTransition(state, STATE_MENU);
+    case CMD_STATUS_FAIL:
+        return;
+    }
+    switch (cmdGameQuit(ls)) {
+    case CMD_STATUS_SUCCESS:
+        stateTransition(state, STATE_QUIT);
     case CMD_STATUS_FAIL:
         return;
     }
@@ -76,38 +134,18 @@ void execCmdGameOver(LineStream& ls, State& state) {
 }
 
 void execCmdFromLs(LineStream& ls, State& state) {
-    int prevStateId = state.id;
     switch (state.id) {
     case STATE_MENU:
         execCmdMenu(ls, state);
         break;
     case STATE_GAME:
-        execCmdGame(ls, state);
-        afterCmdGame(state);
+        bool printGame;
+        execCmdGame(ls, state, printGame);
+        afterCmdGame(state, printGame);
         break;
     case STATE_GAME_OVER:
         execCmdGameOver(ls, state);
         break;
-    }
-    if (state.id != prevStateId) {
-        switch (prevStateId) {
-        case STATE_GAME_OVER:
-            gameDel(state.game);
-            break;
-        }
-        switch (state.id) {
-        case STATE_MENU:
-            // TODO: greet message
-            break;
-        case STATE_GAME:
-            gameNew(state.game, state.fsettings, std::chrono::steady_clock::now().time_since_epoch().count());
-            gamePrint(state.game, state.psettings);
-            // TODO: greet message
-            break;
-        case STATE_GAME_OVER:
-            // TODO: greet message
-            break;
-        }
     }
 }
 void stateExecCmd(State& state) {
@@ -118,7 +156,7 @@ void stateExecCmd(State& state) {
     LineStream ls;
     switch (lsNew(ls)) {
     case ERR_LS_UNEXPECTED_EOF:
-        // TODO: end the game
+        stateTransition(state, STATE_QUIT);
         return;
     case ERR_LS_LINE_TOO_LONG:
         std::cout << "Error: The line exceeds " << MAX_LINE_LEN << " bytes." << std::endl;

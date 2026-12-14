@@ -2,6 +2,7 @@
 #include "error.h"
 
 #include <iostream>
+#include <chrono>
 
 // Returns `false` if it fails.
 bool scanPos(LineStream& ls, Vector& pos) {
@@ -47,7 +48,7 @@ int oneWordCmd(LineStream& ls, const char* word) {
     return CMD_STATUS_SUCCESS;
 }
 
-int cmdMenuNewGame(LineStream& ls, FieldSettings& fsettings) {
+int cmdMenuNewGame(LineStream& ls, FieldSettings& fsettings, unsigned long long& seed) {
     if (!lsSkipWord(ls, "newgame")) {
         return CMD_STATUS_WRONG_CMD;
     }
@@ -81,6 +82,7 @@ int cmdMenuNewGame(LineStream& ls, FieldSettings& fsettings) {
         std::cout << "Error: Expected the end of the line after the game type." << std::endl;
         return CMD_STATUS_FAIL;
     }
+    seed = std::chrono::steady_clock::now().time_since_epoch().count();
     return CMD_STATUS_SUCCESS;
 }
 int cmdMenuQuit(LineStream& ls) {
@@ -149,10 +151,18 @@ int cmdGameOpenTile(LineStream& ls, Game& game) {
 
     return CMD_STATUS_SUCCESS;
 }
-int cmdGameQuit(LineStream& ls) {
-    return oneWordCmd(ls, "quit");
-}
 
-int cmdGameOverQuit(LineStream& ls) {
+int cmdGameRestart(LineStream& ls, Game& game, FieldSettings fsettings, unsigned long long seed) {
+    int status = oneWordCmd(ls, "restart");
+    if (status == CMD_STATUS_SUCCESS) {
+        gameDel(game);
+        gameNew(game, fsettings, seed);
+    }
+    return status;
+}
+int cmdGameMenu(LineStream& ls) {
+    return oneWordCmd(ls, "menu");
+}
+int cmdGameQuit(LineStream& ls) {
     return oneWordCmd(ls, "quit");
 }

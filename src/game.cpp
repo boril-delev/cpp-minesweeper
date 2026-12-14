@@ -19,6 +19,7 @@ int gameNew(Game& game, const FieldSettings settings, unsigned long long seed) {
     }
     game.settings = settings;
     game.seed = seed;
+    game.field.bombs = nullptr;
     pfieldNew(game.pfield, settings.size);
     return ERR_NONE;
 }
