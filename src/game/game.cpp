@@ -133,7 +133,7 @@ void openAdjTiles(Game& game, Vector pos);
 void openTile(Game& game, Vector pos) {
     game.pfield.symbols[pos.row][pos.col] = 'o';
     int bombCnt = fieldGetAdjCnt(game.field, pos, true);
-    if (bombCnt == 0) {
+    if (bombCnt == 0 && !game.field.bombs[pos.row][pos.col]) {
         openAdjTiles(game, pos);
     }
 }
