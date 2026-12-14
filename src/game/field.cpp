@@ -13,34 +13,37 @@ Vector pickRandomPos(Vector size, std::mt19937& rng) {
 }
 
 void fieldNew(Field& field, const FieldSettings& settings, unsigned long long seed, Vector clickPos) {
-    field = {settings.size, new bool[settings.size.row * settings.size.col]{}};
+    field.size = settings.size;
+    field.bombs = new bool*[field.size.row];
+    for (int row = 0; row < field.size.row; row++) {
+        field.bombs[row] = new bool[field.size.col];
+        for (int col = 0; col < field.size.col; col++) {
+            field.bombs[row][col] = false;
+        }
+    }
     std::mt19937 rng(seed);
     int bombCnt = 0;
     while (bombCnt < settings.bombCnt) {
-        Vector bombPos = pickRandomPos(settings.size, rng);
-        if (vecEq(bombPos, clickPos) || fieldGet(field, bombPos)) {
+        Vector bombPos = pickRandomPos(field.size, rng);
+        if (vecEq(bombPos, clickPos) || field.bombs[bombPos.row][bombPos.col]) {
             continue;
         }
-        fieldSet(field, bombPos, true);
+        field.bombs[bombPos.row][bombPos.col] = true;
         bombCnt++;
     }
 }
 void fieldDel(Field& field) {
+    for (int row = 0; row < field.size.row; row++) {
+        delete[] field.bombs[row];
+    }
     delete[] field.bombs;
-}
-
-bool fieldGet(const Field& field, Vector pos) {
-    return field.bombs[vecIndex(field.size, pos)];
-}
-void fieldSet(const Field& field, Vector pos, bool bomb) {
-    field.bombs[vecIndex(field.size, pos)] = bomb;
 }
 
 int fieldGetAdjCnt(const Field& field, Vector pos, bool bomb) {
     int cnt = 0;
     for (int i = 0; i < ADJ_OFFSET_CNT; i++) {
         Vector adjPos = vecAdd(pos, ADJ_OFFSETS[i]);
-        cnt += vecIsInBounds(field.size, adjPos) && fieldGet(field, adjPos) == bomb;
+        cnt += vecIsInBounds(field.size, adjPos) && field.bombs[adjPos.row][adjPos.col] == bomb;
     }
     return cnt;
 }

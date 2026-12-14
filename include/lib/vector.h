@@ -10,7 +10,6 @@ bool vecEq(Vector u, Vector v);
 Vector vecAdd(Vector u, Vector v);
 Vector vecSub(Vector u, Vector v);
 
-int vecIndex(Vector size, Vector pos);
 bool vecIsInBounds(Vector size, Vector pos);
 
 const int ADJ_OFFSET_CNT = 8;

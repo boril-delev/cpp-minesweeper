@@ -17,15 +17,12 @@ struct PlayerField {
     // - 'c' = closed tile
     // - 'f' = flagged tile
     // - 'o' = open tile
-    char* symbols;
+    char** symbols;
 };
 
 void pfieldNew(PlayerField& pfield, Vector size);
 void pfieldNewCopy(PlayerField& pfield, const PlayerField& from);
 void pfieldDel(PlayerField& pfield);
-
-char pfieldGet(const PlayerField& pfield, Vector pos);
-void pfieldSet(const PlayerField& pfield, Vector pos, char symbol);
 
 int pfieldGetAdjCnt(const PlayerField& pfield, Vector pos, char symbol);
 int pfieldGetCnt(const PlayerField& pfield, char symbol);
