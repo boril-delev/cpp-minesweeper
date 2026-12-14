@@ -1,5 +1,5 @@
-#include "line-stream.h"
-#include "error.h"
+#include "ui/line-stream.h"
+#include "lib/error.h"
 
 #include <iostream>
 

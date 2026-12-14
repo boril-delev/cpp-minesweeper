@@ -1,7 +1,6 @@
 #pragma once
 
-#include "game.h"
-#include "player-field.h"
+#include "game/game.h"
 
 const int STATE_QUIT = 0;
 const int STATE_MENU = 1;

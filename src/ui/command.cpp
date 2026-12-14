@@ -1,5 +1,5 @@
-#include "command.h"
-#include "error.h"
+#include "ui/command.h"
+#include "lib/error.h"
 
 #include <iostream>
 #include <chrono>

@@ -1,7 +1,7 @@
 #pragma once
 
-#include "line-stream.h"
-#include "game.h"
+#include "ui/line-stream.h"
+#include "game/game.h"
 
 const int CMD_STATUS_SUCCESS = 0;
 const int CMD_STATUS_FAIL = 1;

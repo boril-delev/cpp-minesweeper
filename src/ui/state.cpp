@@ -1,7 +1,7 @@
-#include "state.h"
-#include "command.h"
-#include "error.h"
-#include "line-stream.h"
+#include "ui/state.h"
+#include "ui/command.h"
+#include "ui/line-stream.h"
+#include "lib/error.h"
 
 #include <iostream>
 

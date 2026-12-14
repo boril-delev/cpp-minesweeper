@@ -1,4 +1,4 @@
-#include "vector.h"
+#include "lib/vector.h"
 
 bool vecEq(Vector u, Vector v) {
     return u.row == v.row && u.col == v.col;

@@ -1,5 +1,5 @@
-#include "game.h"
-#include "error.h"
+#include "game/game.h"
+#include "lib/error.h"
 
 #include <iostream>
 

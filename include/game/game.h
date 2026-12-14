@@ -1,7 +1,7 @@
 #pragma once
 
-#include "field.h"
-#include "player-field.h"
+#include "game/field.h"
+#include "game/player-field.h"
 
 struct Game {
     FieldSettings settings;

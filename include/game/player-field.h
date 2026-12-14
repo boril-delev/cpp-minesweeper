@@ -1,6 +1,6 @@
 #pragma once
 
-#include "vector.h"
+#include "lib/vector.h"
 
 struct PlayerSettings {
     char closedSymbol;
