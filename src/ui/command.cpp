@@ -1,8 +1,8 @@
 #include "ui/command.h"
 #include "lib/error.h"
 
-#include <iostream>
 #include <chrono>
+#include <iostream>
 
 bool scanPos(LineStream& ls, Vector& pos) {
     switch (lsScanInt(ls, pos.row)) {
@@ -17,7 +17,7 @@ bool scanPos(LineStream& ls, Vector& pos) {
         return false;
     }
     lsSkipSpace(ls);
-    
+
     switch (lsScanInt(ls, pos.col)) {
     case ERR_LS_NOT_A_NUM:
         std::cout << "Error: Expected a column number." << std::endl;
@@ -80,7 +80,7 @@ int cmdNewGame(LineStream& ls, FieldSettings& fsettings, unsigned long long& see
         fsettings = FIELD_SETTINGS_HARD;
         validOption = true;
     }
-    
+
     if (!validOption) {
         std::cout << "Expected \"easy\", \"normal\", \"hard\" or \"expert\" after \"newgame\"." << std::endl;
         return CMD_STATUS_FAIL;
@@ -135,7 +135,7 @@ int cmdGameFlagTile(LineStream& ls, Game& game) {
         return CMD_STATUS_WRONG_CMD;
     }
     lsSkipSpace(ls);
-    
+
     Vector pos;
     if (!scanPos(ls, pos)) {
         return CMD_STATUS_FAIL;
