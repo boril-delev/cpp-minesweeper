@@ -8,7 +8,14 @@ int lsNew(LineStream& ls) {
     std::cin.getline(line, MAX_LINE_LEN + 1);
     if (std::cin.fail()) {
         delete[] line;
-        return std::cin.eof() ? ERR_LS_UNEXPECTED_EOF : ERR_LS_LINE_TOO_LONG;
+        if (std::cin.eof()) {
+            return ERR_LS_UNEXPECTED_EOF;
+        }
+        // the line is too long: clear the error and discard the rest of the line
+        std::cin.clear();
+        char c;
+        while (std::cin.get(c) && c != '\n') {}
+        return ERR_LS_LINE_TOO_LONG;
     }
     ls = {line, line};
     return ERR_NONE;
@@ -55,18 +62,17 @@ bool lsSkipWord(LineStream& ls, const char* word) {
 }
 
 int lsScanInt(LineStream& ls, int& num) {
-    int result = 0;
-    bool overflow = false;
     if (!lsIsAtInt(ls)) {
         return ERR_LS_NOT_A_NUM;
     }
+    int result = 0;
+    bool tooLarge = false;
     while (isDigit(*ls.cursor)) {
-        int newResult = result * 10 + toDigit(*ls.cursor);
-        overflow |= result > newResult;
-        result = newResult;
+        result = result * 10 + toDigit(*ls.cursor);
+        tooLarge |= result > MAX_SCANNED_INT;
         ls.cursor++;
     }
-    if (overflow) {
+    if (tooLarge) {
         return ERR_LS_NUM_TOO_LARGE;
     }
     if (*ls.cursor == ' ' || *ls.cursor == '\0') {

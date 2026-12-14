@@ -24,7 +24,7 @@ bool lsSkipWord(LineStream& ls, const char* word);
 
 // Returns:
 // - `ERR_LS_NOT_A_NUM` if the current character is not a digit.
-// - `ERR_LS_NUM_TOO_LARGE` if the number cannot fit in an `int` (without overflow).
+// - `ERR_LS_NUM_TOO_LARGE` if the number exceeds `MAX_SCANNED_INT`.
 // - `ERR_LS_TRAIL_AFTER_NUM` unless the character after the number is `' '` or `'\0'`.
 // - `ERR_NONE` otherwise.
 int lsScanInt(LineStream& ls, int& num);

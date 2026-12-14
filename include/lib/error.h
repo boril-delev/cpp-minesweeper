@@ -24,6 +24,7 @@ const int ERR_GAME_FLAGGED_TILE_IS_OPEN = 12;
 // Restrictions:
 
 const int MAX_LINE_LEN = 1000;
+const int MAX_SCANNED_INT = 1000000;
 
 const Vector MIN_FIELD_SIZE = {2, 2};
 const Vector MAX_FIELD_SIZE = {50, 30};
