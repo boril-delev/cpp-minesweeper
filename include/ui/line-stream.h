@@ -5,14 +5,26 @@ struct LineStream {
     char* cursor;
 };
 
-// Returns `ERR_NONE`, `ERR_LS_LINE_TOO_LONG` or `ERR_LS_UNEXPECTED_EOF`.
+// Returns:
+// - `ERR_LS_LINE_TOO_LONG` if the line length exceeds `MAX_LINE_LEN`.
+// - `ERR_LS_UNEXPECTED_EOF` if the input in `std::cin` ends.
+// - `ERR_NONE` otherwise.
 int lsNew(LineStream& ls);
 void lsDel(LineStream& ls);
 
 bool lsIsAtEnd(const LineStream& ls);
 bool lsIsAtInt(const LineStream& ls);
 
+// Returns `false` if the next character is not `' '`.
+// Otherwise it moves `ls` until it reaches a character which is not `' '` and returns `true`.
 bool lsSkipSpace(LineStream& ls);
+// Returns `false` if the next characters do not match `word` or the character after that is not `' '` or `'\0'`.
+// Otherwise it moves `ls` by the length of `word` and returns `true`.
 bool lsSkipWord(LineStream& ls, const char* word);
 
+// Returns:
+// - `ERR_LS_NOT_A_NUM` if the current character is not a digit.
+// - `ERR_LS_NUM_TOO_LARGE` if the number cannot fit in an `int` (without overflow).
+// - `ERR_LS_TRAIL_AFTER_NUM` unless the character after the number is `' '` or `'\0'`.
+// - `ERR_NONE` otherwise.
 int lsScanInt(LineStream& ls, int& num);

@@ -82,8 +82,10 @@ void printWithPadding(int x, int padding) {
     std::cout << x;
 }
 void gamePrint(const Game& game, const PlayerSettings& psettings) {
-    std::cout << "Field:" << std::endl;
     Vector sizeDigitsCnt = {digitsCnt(game.settings.size)};
+    std::cout << "Field:" << std::endl;
+
+    // prints the first row
     printRepeat(' ', sizeDigitsCnt.row + 1);
     std::cout << "|";
     for (int col = 0; col < game.settings.size.col; col++) {
@@ -98,6 +100,8 @@ void gamePrint(const Game& game, const PlayerSettings& psettings) {
         std::cout << "-";
     }
     std::cout << std::endl;
+
+    // prints the remainder of the table
     for (int row = 0; row < game.settings.size.row; row++) {
         printWithPadding(row + 1, sizeDigitsCnt.row + 1);
         std::cout << "|";
@@ -191,6 +195,7 @@ void gameHint(Game& game) {
                 openAdjTiles(game, pos);
             }
             if (adjBombCnt == adjClosedCnt + adjFlaggedCnt) {
+                // flag adjacent tiles
                 for (int i = 0; i < ADJ_OFFSET_CNT; i++) {
                     Vector adjPos = vecAdd(pos, ADJ_OFFSETS[i]);
                     if (vecIsInBounds(game.settings.size, adjPos) && game.pfield.symbols[adjPos.row][adjPos.col] == 'c') {

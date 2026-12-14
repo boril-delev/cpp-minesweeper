@@ -23,4 +23,6 @@ bool fieldIsInitialized(const Field& field);
 void fieldNew(Field& field, const FieldSettings& settings, unsigned long long seed, Vector clickPos);
 void fieldDel(Field& field);
 
+// If `bomb` is `true`, returns the number of tiles around `pos` which contain a bomb.
+// Otherwise, returns the number of tiles around `pos` which do not contain a bomb.
 int fieldGetAdjCnt(const Field& field, Vector pos, bool bomb);

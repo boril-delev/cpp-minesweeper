@@ -20,4 +20,5 @@ struct State {
 void stateNew(State& state);
 void stateDel(State& state);
 
+// Executes a command from `std::cin`.
 void stateExecCmd(State& state);

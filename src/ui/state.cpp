@@ -70,13 +70,13 @@ void execCmdMenu(LineStream& ls, State& state) {
     switch (cmdHelp(ls)) {
     case CMD_STATUS_SUCCESS:
         std::cout << std::endl;
-        cmdPrintInfoLine("Here is a list of the available commands:");
-        cmdPrintInfoLine("");
-        cmdPrintInfoHelp();
-        cmdPrintInfoLine("");
-        cmdPrintInfoQuit();
-        cmdPrintInfoLine("");
-        cmdPrintInfoNewGame();
+        cmdPrintHelpLine("Here is a list of the available commands:");
+        cmdPrintHelpLine("");
+        cmdPrintHelpForHelp();
+        cmdPrintHelpLine("");
+        cmdPrintHelpForQuit();
+        cmdPrintHelpLine("");
+        cmdPrintHelpForNewGame();
         std::cout << std::endl;
     case CMD_STATUS_FAIL:
         return;
@@ -105,21 +105,21 @@ void execCmdGame(LineStream& ls, State& state, bool& printGame) {
     switch (cmdHelp(ls)) {
     case CMD_STATUS_SUCCESS:
         std::cout << std::endl;
-        cmdPrintInfoLine("Here is a list of the available commands:");
-        cmdPrintInfoLine("");
-        cmdPrintInfoHelp();
-        cmdPrintInfoLine("");
-        cmdPrintInfoQuit();
-        cmdPrintInfoLine("");
-        cmdPrintInfoMenu();
-        cmdPrintInfoLine("");
-        cmdPrintInfoGameRestart();
-        cmdPrintInfoLine("");
-        cmdPrintInfoGameOpenTile();
-        cmdPrintInfoLine("");
-        cmdPrintInfoGameFlagTile();
-        cmdPrintInfoLine("");
-        cmdPrintInfoGameHint();
+        cmdPrintHelpLine("Here is a list of the available commands:");
+        cmdPrintHelpLine("");
+        cmdPrintHelpForHelp();
+        cmdPrintHelpLine("");
+        cmdPrintHelpForQuit();
+        cmdPrintHelpLine("");
+        cmdPrintHelpForMenu();
+        cmdPrintHelpLine("");
+        cmdPrintHelpForGameRestart();
+        cmdPrintHelpLine("");
+        cmdPrintHelpForGameOpenTile();
+        cmdPrintHelpLine("");
+        cmdPrintHelpForGameFlagTile();
+        cmdPrintHelpLine("");
+        cmdPrintHelpForGameHint();
         std::cout << std::endl;
     case CMD_STATUS_FAIL:
         return;
@@ -181,15 +181,15 @@ void execCmdGameOver(LineStream& ls, State& state) {
     switch (cmdHelp(ls)) {
     case CMD_STATUS_SUCCESS:
         std::cout << std::endl;
-        cmdPrintInfoLine("Here is a list of the available commands:");
-        cmdPrintInfoLine("");
-        cmdPrintInfoHelp();
-        cmdPrintInfoLine("");
-        cmdPrintInfoQuit();
-        cmdPrintInfoLine("");
-        cmdPrintInfoMenu();
-        cmdPrintInfoLine("");
-        cmdPrintInfoGameRestart();
+        cmdPrintHelpLine("Here is a list of the available commands:");
+        cmdPrintHelpLine("");
+        cmdPrintHelpForHelp();
+        cmdPrintHelpLine("");
+        cmdPrintHelpForQuit();
+        cmdPrintHelpLine("");
+        cmdPrintHelpForMenu();
+        cmdPrintHelpLine("");
+        cmdPrintHelpForGameRestart();
         std::cout << std::endl;
     case CMD_STATUS_FAIL:
         return;
