@@ -35,91 +35,91 @@ bool scanPos(LineStream& ls, Vector& pos) {
     return true;
 }
 
-bool cmdGameHint(LineStream& ls, Game& game) {
-    if (!lsSkipWord(ls, "hint")) {
-        return false;
+int oneWordCmd(LineStream& ls, const char* word) {
+    if (!lsSkipWord(ls, word)) {
+        return CMD_STATUS_WRONG_CMD;
     }
     lsSkipSpace(ls);
-    
     if (!lsIsAtEnd(ls)) {
-        std::cout << "Error: Expected the end of the line after \"hint\"." << std::endl;
-        return true;
+        std::cout << "Error: Expected the end of the line after \"" << word << "\"." << std::endl;
+        return CMD_STATUS_FAIL;
     }
-    
-    gameHint(game);
-    return true;
+    return CMD_STATUS_SUCCESS;
 }
-bool cmdGameFlagTile(LineStream& ls, Game& game) {
+
+int cmdMenuNewGame(LineStream& ls) {
+    return oneWordCmd(ls, "newgame");
+}
+int cmdMenuQuit(LineStream& ls) {
+    return oneWordCmd(ls, "quit");
+}
+
+int cmdGameHint(LineStream& ls, Game& game) {
+    int status = oneWordCmd(ls, "hint");
+    if (status == CMD_STATUS_SUCCESS) {
+        gameHint(game);
+    }
+    return status;
+}
+int cmdGameFlagTile(LineStream& ls, Game& game) {
     if (!lsSkipWord(ls, "f")) {
-        return false;
+        return CMD_STATUS_WRONG_CMD;
     }
     lsSkipSpace(ls);
     
     Vector pos;
     if (!scanPos(ls, pos)) {
-        return true;
+        return CMD_STATUS_FAIL;
     }
     lsSkipSpace(ls);
 
     if (!lsIsAtEnd(ls)) {
         std::cout << "Error: Expected the end of the line after the column number." << std::endl;
-        return true;
+        return CMD_STATUS_FAIL;
     }
 
     switch (gameFlagTile(game, pos)) {
     case ERR_GAME_TILE_OUTSIDE_FIELD:
         std::cout << "Error: The specified tile is outside the field." << std::endl;
-        return true;
+        return CMD_STATUS_FAIL;
     case ERR_GAME_FLAGGED_TILE_IS_OPEN:
         std::cout << "Error: Cannot flag an already open tile." << std::endl;
-        return true;
+        return CMD_STATUS_FAIL;
     }
 
-    return true;
+    return CMD_STATUS_SUCCESS;
 }
-bool cmdGameOpenTile(LineStream& ls, Game& game) {
+int cmdGameOpenTile(LineStream& ls, Game& game) {
     if (!lsIsAtInt(ls)) {
-        return false;
+        return CMD_STATUS_WRONG_CMD;
     }
 
     Vector pos;
     if (!scanPos(ls, pos)) {
-        return true;
+        return CMD_STATUS_FAIL;
     }
     lsSkipSpace(ls);
 
     if (!lsIsAtEnd(ls)) {
         std::cout << "Error: Expected the end of the line after the column number." << std::endl;
-        return true;
+        return CMD_STATUS_FAIL;
     }
 
     switch (gameOpenTile(game, pos)) {
     case ERR_GAME_TILE_OUTSIDE_FIELD:
         std::cout << "Error: The specified tile is outside the field." << std::endl;
-        return true;
+        return CMD_STATUS_FAIL;
     case ERR_GAME_OPEN_TILE_IS_FLAGGED:
         std::cout << "Error: Cannot open a flagged tile." << std::endl;
-        return true;
+        return CMD_STATUS_FAIL;
     }
 
-    return true;
+    return CMD_STATUS_SUCCESS;
+}
+int cmdGameQuit(LineStream& ls) {
+    return oneWordCmd(ls, "quit");
 }
 
-bool cmdGameAny(LineStream& ls, Game& game) {
-    lsSkipSpace(ls);
-    if (cmdGameHint(ls, game)) {
-        return true;
-    }
-    if (cmdGameFlagTile(ls, game)) {
-        return true;
-    }
-    if (cmdGameOpenTile(ls, game)) {
-        return true;
-    }
-    if (lsIsAtEnd(ls)) {
-        std::cout << "Error: Empty input." << std::endl;
-    } else {
-        std::cout << "Error: Unknown command." << std::endl;
-    }
-    return true;
+int cmdGameOverQuit(LineStream& ls) {
+    return oneWordCmd(ls, "quit");
 }

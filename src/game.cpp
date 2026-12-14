@@ -83,6 +83,7 @@ void printWithPadding(int x, int padding) {
     std::cout << x;
 }
 void gamePrint(const Game& game, const PlayerSettings& psettings) {
+    std::cout << "Field:" << std::endl;
     Vector sizeDigitsCnt = {digitsCnt(game.settings.size)};
     printRepeat(' ', sizeDigitsCnt.row + 1);
     std::cout << "|";
@@ -124,6 +125,7 @@ void gamePrint(const Game& game, const PlayerSettings& psettings) {
         std::cout << std::endl;
     }
     std::cout << "Bombs remaining: " << game.settings.bombCnt - pfieldGetCnt(game.pfield, 'f') << std::endl;
+    std::cout << std::endl;
 }
 
 void openTileRecursively(Game& game, Vector pos, bool visited[]) {

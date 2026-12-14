@@ -3,12 +3,16 @@
 #include "input.h"
 #include "game.h"
 
-// Return true if the command is to be considered executed (even if there is an error).
-bool cmdGameHint(LineStream& ls, Game& game);
-// Return true if the command is to be considered executed (even if there is an error).
-bool cmdGameFlagTile(LineStream& ls, Game& game);
-// Return true if the command is to be considered executed (even if there is an error).
-bool cmdGameOpenTile(LineStream& ls, Game& game);
+const int CMD_STATUS_SUCCESS = 0;
+const int CMD_STATUS_FAIL = 1;
+const int CMD_STATUS_WRONG_CMD = 2;
 
-// Returns true if the game is to continue.
-bool cmdGameAny(LineStream& ls, Game& game);
+int cmdMenuNewGame(LineStream& ls);
+int cmdMenuQuit(LineStream& ls);
+
+int cmdGameHint(LineStream& ls, Game& game);
+int cmdGameFlagTile(LineStream& ls, Game& game);
+int cmdGameOpenTile(LineStream& ls, Game& game);
+int cmdGameQuit(LineStream& ls);
+
+int cmdGameOverQuit(LineStream& ls);
