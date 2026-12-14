@@ -172,7 +172,7 @@ void afterCmdGame(State& state, bool printGame) {
         return;
     }
     if (printGame) {
-        gamePrint(state.game, PLAYER_SETTINGS_DEFAULT);
+        gamePrint(state.game, state.psettings);
         std::cout << std::endl;
     }
 }

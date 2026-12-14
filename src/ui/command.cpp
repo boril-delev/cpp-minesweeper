@@ -77,12 +77,12 @@ int cmdNewGame(LineStream& ls, FieldSettings& fsettings, unsigned long long& see
         validOption = true;
     }
     if (lsSkipWord(ls, "expert")) {
-        fsettings = FIELD_SETTINGS_HARD;
+        fsettings = FIELD_SETTINGS_EXPERT;
         validOption = true;
     }
 
     if (!validOption) {
-        std::cout << "Expected \"easy\", \"normal\", \"hard\" or \"expert\" after \"newgame\"." << std::endl;
+        std::cout << "Error: Expected \"easy\", \"normal\", \"hard\" or \"expert\" after \"newgame\"." << std::endl;
         return CMD_STATUS_FAIL;
     }
     lsSkipSpace(ls);
@@ -209,7 +209,7 @@ void cmdPrintHelpForGameOpenTile() {
 void cmdPrintHelpForGameFlagTile() {
     std::cout << HELP_PREFIX << "> f <row> <column>" << std::endl;
     std::cout << HELP_PREFIX << "Flags the tile at the specified position." << std::endl;
-    std::cout << HELP_PREFIX << "Replace <row> and <column> with the row and column of the tile you wish to open." << std::endl;
+    std::cout << HELP_PREFIX << "Replace <row> and <column> with the row and column of the tile you wish to flag." << std::endl;
     std::cout << HELP_PREFIX << "If the tile is already flagged, it gets unflagged." << std::endl;
 }
 void cmdPrintHelpForGameHint() {
