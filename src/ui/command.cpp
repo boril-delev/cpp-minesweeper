@@ -30,6 +30,7 @@ bool scanMultipleNums(LineStream& ls, int cnt, IntForScanning nums[]) {
     return true;
 }
 bool scanPos(LineStream& ls, Vector& pos) {
+    pos = {0, 0};
     IntForScanning nums[] = {
         {"a", "row number", &pos.row},
         {"a", "column number", &pos.col},

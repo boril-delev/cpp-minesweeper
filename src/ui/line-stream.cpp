@@ -84,8 +84,10 @@ int lsScanInt(LineStream& ls, int& num) {
     int result = 0;
     bool tooLarge = false;
     while (isDigit(*ls.cursor)) {
-        result = result * 10 + toDigit(*ls.cursor);
-        tooLarge |= result > MAX_SCANNED_INT;
+        if (!tooLarge) {
+            result = result * 10 + toDigit(*ls.cursor);
+            tooLarge |= result > MAX_SCANNED_INT;
+        }
         ls.cursor++;
     }
     if (tooLarge) {
