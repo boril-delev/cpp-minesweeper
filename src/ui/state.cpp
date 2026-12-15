@@ -32,27 +32,31 @@ void printTitle(const char* title) {
     }
     std::cout << std::endl;
 }
-void printHelpHint() {
-    std::cout << "Type \"help\" for help or \"quit\" to quit." << std::endl;
+void printHelpHint(bool hintForNewGame) {
+    std::cout << "Type \"help\" for help";
+    if (hintForNewGame) {
+        std::cout << ", \"newgame\" for a new game";
+    }
+    std::cout << " or \"quit\" to quit." << std::endl;
 }
 void print(State state) {
     clearScreen();
     switch (state.id) {
     case STATE_MENU:
         printTitle("MENU");
-        printHelpHint();
+        printHelpHint(true);
         break;
     case STATE_GAME:
         printTitle("GAME");
         gamePrint(state.game, state.psettings);
-        printHelpHint();
+        printHelpHint(false);
         break;
     case STATE_GAME_OVER:
         printTitle("GAME");
         gamePrint(state.game, state.psettings);
         std::cout << std::endl;
         printTitle(state.victory ? "YOU WON!" : "YOU LOST!");
-        printHelpHint();
+        printHelpHint(true);
         break;
     }
     std::cout << std::endl;
