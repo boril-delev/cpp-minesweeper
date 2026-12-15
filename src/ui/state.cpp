@@ -77,6 +77,16 @@ bool handleQuitCmd(State& state, LineStream& ls) {
     }
     return false;
 }
+bool handleClearCmd(State& state, LineStream& ls) {
+    switch (cmdClear(ls)) {
+    case CMD_STATUS_SUCCESS:
+        state.print = true;
+        // FALLTHROUGH
+    case CMD_STATUS_FAIL:
+        return true;
+    }
+    return false;
+}
 bool handleNewGameCmd(State& state, LineStream& ls) {
     switch (cmdNewGame(ls, state.fsettings, state.seed)) {
     case CMD_STATUS_SUCCESS:
@@ -178,6 +188,8 @@ void execHelpCmd(State& state) {
     cmdPrintHelpForHelp();
     cmdPrintHelpLine("");
     cmdPrintHelpForQuit();
+    cmdPrintHelpLine("");
+    cmdPrintHelpForClear();
     if (state.id == STATE_GAME || state.id == STATE_GAME_OVER) {
         cmdPrintHelpLine("");
         cmdPrintHelpForMenu();
@@ -202,6 +214,9 @@ void handleCmd(State& state, LineStream& ls) {
         return;
     }
     if (handleQuitCmd(state, ls)) {
+        return;
+    }
+    if (handleClearCmd(state, ls)) {
         return;
     }
     if (handleNewGameCmd(state, ls)) {

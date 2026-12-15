@@ -12,6 +12,8 @@ int cmdHelp(LineStream& ls);
 // Returns `CMD_STATUS_SUCCESS`, `CMD_STATUS_FAIL` or `CMD_STATUS_WRONG_CMD`.
 int cmdQuit(LineStream& ls);
 // Returns `CMD_STATUS_SUCCESS`, `CMD_STATUS_FAIL` or `CMD_STATUS_WRONG_CMD`.
+int cmdClear(LineStream& ls);
+// Returns `CMD_STATUS_SUCCESS`, `CMD_STATUS_FAIL` or `CMD_STATUS_WRONG_CMD`.
 int cmdMenu(LineStream& ls);
 
 // Returns `CMD_STATUS_SUCCESS`, `CMD_STATUS_FAIL` or `CMD_STATUS_WRONG_CMD`.
@@ -32,6 +34,7 @@ void cmdPrintHelpLine(const char* message);
 
 void cmdPrintHelpForHelp();
 void cmdPrintHelpForQuit();
+void cmdPrintHelpForClear();
 void cmdPrintHelpForMenu();
 
 void cmdPrintHelpForNewGame();
