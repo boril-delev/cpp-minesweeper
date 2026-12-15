@@ -1,8 +1,8 @@
 #include "ui/command.h"
 #include "lib/error.h"
 
-#include <chrono>
 #include <iostream>
+#include <random>
 
 bool scanPos(LineStream& ls, Vector& pos) {
     switch (lsScanInt(ls, pos.row)) {
@@ -91,7 +91,7 @@ int cmdNewGame(LineStream& ls, FieldSettings& fsettings, unsigned long long& see
         std::cout << "Error: Expected the end of the line after the game type." << std::endl;
         return CMD_STATUS_FAIL;
     }
-    seed = std::chrono::steady_clock::now().time_since_epoch().count();
+    seed = std::random_device()();
     return CMD_STATUS_SUCCESS;
 }
 int cmdRestartGame(LineStream& ls) {
