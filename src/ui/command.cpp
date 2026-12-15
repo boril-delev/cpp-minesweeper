@@ -2,8 +2,8 @@
 #include "lib/error.h"
 #include "ui/line-stream.h"
 
+#include <ctime>
 #include <iostream>
-#include <random>
 
 struct IntForScanning {
     const char* indefiniteArticle;
@@ -73,7 +73,7 @@ int cmdNewGame(LineStream& ls, Game& game) {
 
     bool chosePreset = false;
     FieldSettings fsettings;
-    unsigned long long seed = std::random_device()();
+    unsigned long long seed = (unsigned long long)std::time(nullptr);
     if (lsSkipWord(ls, "easy")) {
         chosePreset = true;
         fsettings = FIELD_SETTINGS_EASY;
