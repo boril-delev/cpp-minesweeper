@@ -56,6 +56,7 @@ bool handleHelpCmd(State& state, LineStream& ls) {
         std::cout << std::endl;
         execHelpCmd(state);
         std::cout << std::endl;
+        // FALLTHROUGH
     case CMD_STATUS_FAIL:
         return true;
     }
@@ -70,6 +71,7 @@ bool handleQuitCmd(State& state, LineStream& ls) {
             state.delGame = true;
         }
         state.quit = true;
+        // FALLTHROUGH
     case CMD_STATUS_FAIL:
         return true;
     }
@@ -82,11 +84,13 @@ bool handleNewGameCmd(State& state, LineStream& ls) {
         case STATE_GAME:
         case STATE_GAME_OVER:
             state.delGame = true;
+            // FALLTHROUGH
         case STATE_MENU:
             state.newGame = true;
             state.print = true;
             state.id = STATE_GAME;
         }
+        // FALLTHROUGH
     case CMD_STATUS_FAIL:
         return true;
     }
@@ -102,6 +106,7 @@ bool handleMenuCmd(State& state, LineStream& ls) {
             state.print = true;
             state.id = STATE_MENU;
         }
+        // FALLTHROUGH
     case CMD_STATUS_FAIL:
         return true;
     }
@@ -113,11 +118,13 @@ bool handleRestartGameCmd(State& state, LineStream& ls) {
         switch (state.id) {
         case STATE_GAME_OVER:
             state.id = STATE_GAME;
+            // FALLTHROUGH
         case STATE_GAME:
             state.delGame = true;
             state.newGame = true;
             state.print = true;
         }
+        // FALLTHROUGH
     case CMD_STATUS_FAIL:
         return true;
     }
@@ -131,6 +138,7 @@ bool handleOpenTileCmd(State& state, LineStream& ls) {
             state.print = true;
             handleGameOver(state);
         }
+        // FALLTHROUGH
     case CMD_STATUS_FAIL:
         return true;
     }
@@ -143,6 +151,7 @@ bool handleFlagTileCmd(State& state, LineStream& ls) {
         case STATE_GAME:
             state.print = true;
         }
+        // FALLTHROUGH
     case CMD_STATUS_FAIL:
         return true;
     }
@@ -156,6 +165,7 @@ bool handleGameHintCmd(State& state, LineStream& ls) {
             state.print = true;
             handleGameOver(state);
         }
+        // FALLTHROUGH
     case CMD_STATUS_FAIL:
         return true;
     }
