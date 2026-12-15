@@ -6,7 +6,7 @@ void pfieldNew(PlayerField& pfield, Vector size) {
     for (int row = 0; row < pfield.size.row; row++) {
         pfield.symbols[row] = new char[pfield.size.col];
         for (int col = 0; col < pfield.size.col; col++) {
-            pfield.symbols[row][col] = 'c';
+            pfield.symbols[row][col] = PFIELD_CLOSED_TILE;
         }
     }
 }

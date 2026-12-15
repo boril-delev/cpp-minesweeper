@@ -11,12 +11,17 @@ struct PlayerSettings {
 
 const PlayerSettings PLAYER_SETTINGS_DEFAULT = {'.', '"', ' ', '#'};
 
+const char PFIELD_CLOSED_TILE = 'c';
+const char PFIELD_FLAGGED_TILE = 'f';
+const char PFIELD_OPEN_TILE = 'o';
+
 // The field as it is perceived by the player.
 struct PlayerField {
     Vector size;
-    // - `'c'` = closed tile
-    // - `'f'` = flagged tile
-    // - `'o'` = open tile
+    // Each symbol is one of:
+    // - `PFIELD_CLOSED_TILE`
+    // - `PFIELD_FLAGGED_TILE`
+    // - `PFIELD_OPEN_TILE`
     char** symbols;
 };
 
