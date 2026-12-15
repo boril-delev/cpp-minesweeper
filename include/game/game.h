@@ -4,6 +4,7 @@
 #include "game/player-field.h"
 
 struct Game {
+    bool initialized = false;
     FieldSettings settings;
     unsigned long long seed;
     Field field;

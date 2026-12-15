@@ -35,13 +35,36 @@ void printTitle(const char* title) {
 void printHelpHint() {
     std::cout << "Type \"help\" for help or \"quit\" to quit." << std::endl;
 }
+void print(State state) {
+    clearScreen();
+    switch (state.id) {
+    case STATE_MENU:
+        printTitle("MENU");
+        printHelpHint();
+        break;
+    case STATE_GAME:
+        printTitle("GAME");
+        gamePrint(state.game, state.psettings);
+        printHelpHint();
+        break;
+    case STATE_GAME_OVER:
+        printTitle("GAME");
+        gamePrint(state.game, state.psettings);
+        std::cout << std::endl;
+        printTitle(state.victory ? "YOU WON!" : "YOU LOST!");
+        printHelpHint();
+        break;
+    }
+    std::cout << std::endl;
+}
+
 void handleGameOver(State& state) {
     bool won = gameIsWon(state.game);
     bool lost = gameIsLost(state.game);
     if (won || lost) {
         state.id = STATE_GAME_OVER;
         state.victory = !lost;
-        state.print = true;
+        print(state);
         return;
     }
 }
@@ -65,11 +88,8 @@ bool handleHelpCmd(State& state, LineStream& ls) {
 bool handleQuitCmd(State& state, LineStream& ls) {
     switch (cmdQuit(ls)) {
     case CMD_STATUS_SUCCESS:
-        switch (state.id) {
-        case STATE_GAME:
-        case STATE_GAME_OVER:
-            state.delGame = true;
-        }
+        gameDel(state.game);
+        clearScreen();
         state.quit = true;
         // FALLTHROUGH
     case CMD_STATUS_FAIL:
@@ -80,7 +100,7 @@ bool handleQuitCmd(State& state, LineStream& ls) {
 bool handleClearCmd(State& state, LineStream& ls) {
     switch (cmdClear(ls)) {
     case CMD_STATUS_SUCCESS:
-        state.print = true;
+        print(state);
         // FALLTHROUGH
     case CMD_STATUS_FAIL:
         return true;
@@ -88,18 +108,10 @@ bool handleClearCmd(State& state, LineStream& ls) {
     return false;
 }
 bool handleNewGameCmd(State& state, LineStream& ls) {
-    switch (cmdNewGame(ls, state.fsettings, state.seed)) {
+    switch (cmdNewGame(ls, state.game)) {
     case CMD_STATUS_SUCCESS:
-        switch (state.id) {
-        case STATE_GAME:
-        case STATE_GAME_OVER:
-            state.delGame = true;
-            // FALLTHROUGH
-        case STATE_MENU:
-            state.newGame = true;
-            state.print = true;
-            state.id = STATE_GAME;
-        }
+        state.id = STATE_GAME;
+        print(state);
         // FALLTHROUGH
     case CMD_STATUS_FAIL:
         return true;
@@ -109,13 +121,9 @@ bool handleNewGameCmd(State& state, LineStream& ls) {
 bool handleMenuCmd(State& state, LineStream& ls) {
     switch (cmdMenu(ls)) {
     case CMD_STATUS_SUCCESS:
-        switch (state.id) {
-        case STATE_GAME:
-        case STATE_GAME_OVER:
-            state.delGame = true;
-            state.print = true;
-            state.id = STATE_MENU;
-        }
+        gameDel(state.game);
+        state.id = STATE_MENU;
+        print(state);
         // FALLTHROUGH
     case CMD_STATUS_FAIL:
         return true;
@@ -123,17 +131,10 @@ bool handleMenuCmd(State& state, LineStream& ls) {
     return false;
 }
 bool handleRestartGameCmd(State& state, LineStream& ls) {
-    switch (cmdRestartGame(ls)) {
+    switch (cmdRestartGame(ls, state.game)) {
     case CMD_STATUS_SUCCESS:
-        switch (state.id) {
-        case STATE_GAME_OVER:
-            state.id = STATE_GAME;
-            // FALLTHROUGH
-        case STATE_GAME:
-            state.delGame = true;
-            state.newGame = true;
-            state.print = true;
-        }
+        state.id = STATE_GAME;
+        print(state);
         // FALLTHROUGH
     case CMD_STATUS_FAIL:
         return true;
@@ -143,11 +144,8 @@ bool handleRestartGameCmd(State& state, LineStream& ls) {
 bool handleOpenTileCmd(State& state, LineStream& ls) {
     switch (cmdOpenTile(ls, state.game)) {
     case CMD_STATUS_SUCCESS:
-        switch (state.id) {
-        case STATE_GAME:
-            state.print = true;
-            handleGameOver(state);
-        }
+        print(state);
+        handleGameOver(state);
         // FALLTHROUGH
     case CMD_STATUS_FAIL:
         return true;
@@ -157,10 +155,7 @@ bool handleOpenTileCmd(State& state, LineStream& ls) {
 bool handleFlagTileCmd(State& state, LineStream& ls) {
     switch (cmdFlagTile(ls, state.game)) {
     case CMD_STATUS_SUCCESS:
-        switch (state.id) {
-        case STATE_GAME:
-            state.print = true;
-        }
+        print(state);
         // FALLTHROUGH
     case CMD_STATUS_FAIL:
         return true;
@@ -170,11 +165,8 @@ bool handleFlagTileCmd(State& state, LineStream& ls) {
 bool handleGameHintCmd(State& state, LineStream& ls) {
     switch (cmdGameHint(ls, state.game)) {
     case CMD_STATUS_SUCCESS:
-        switch (state.id) {
-        case STATE_GAME:
-            state.print = true;
-            handleGameOver(state);
-        }
+        print(state);
+        handleGameOver(state);
         // FALLTHROUGH
     case CMD_STATUS_FAIL:
         return true;
@@ -196,6 +188,8 @@ void execHelpCmd(State& state) {
     }
     cmdPrintHelpLine("");
     cmdPrintHelpForNewGame();
+    cmdPrintHelpLine("");
+    cmdPrintHelpForNewGameCustom();
     if (state.id == STATE_GAME || state.id == STATE_GAME_OVER) {
         cmdPrintHelpLine("");
         cmdPrintHelpForRestartGame();
@@ -248,68 +242,11 @@ void handleCmd(State& state, LineStream& ls) {
     }
 }
 
-void printMenu(State /*state*/) {
-    clearScreen();
-    printTitle("MENU");
-    printHelpHint();
-    std::cout << std::endl;
-}
-void printGame(State state) {
-    clearScreen();
-    printTitle("GAME");
-    gamePrint(state.game, state.psettings);
-    printHelpHint();
-    std::cout << std::endl;
-}
-void printGameOver(State state) {
-    clearScreen();
-    printTitle("GAME");
-    gamePrint(state.game, state.psettings);
-    std::cout << std::endl;
-    printTitle(state.victory ? "YOU WON!" : "YOU LOST!");
-    printHelpHint();
-    std::cout << std::endl;
-}
-
-void update(State& state) {
-    if (state.delGame) {
-        state.delGame = false;
-        gameDel(state.game);
-    }
-    if (state.newGame) {
-        state.newGame = false;
-        gameNew(state.game, state.fsettings, state.seed);
-    }
-    if (state.quit) {
-        clearScreen();
-    }
-    if (state.print) {
-        state.print = false;
-        switch (state.id) {
-        case STATE_MENU:
-            printMenu(state);
-            break;
-        case STATE_GAME:
-            printGame(state);
-            break;
-        case STATE_GAME_OVER:
-            printGameOver(state);
-            break;
-        }
-    }
-}
-
 void stateNew(State& state) {
     state.id = STATE_MENU;
-
     state.quit = false;
-    state.print = true;
-    state.newGame = false;
-    state.delGame = false;
-
     state.psettings = PLAYER_SETTINGS_DEFAULT;
-
-    update(state);
+    print(state);
 }
 void stateDel(State& /*state*/) {}
 
@@ -326,6 +263,5 @@ void stateHandleCmd(State& state) {
     }
     lsSkipSpace(ls);
     handleCmd(state, ls);
-    update(state);
     lsDel(ls);
 }

@@ -12,11 +12,7 @@ struct State {
     // - `STATE_GAME`
     // - `STATE_GAME_OVER`
     int id;
-
     bool quit;
-    bool print;
-    bool newGame;
-    bool delGame;
 
     PlayerSettings psettings;
 

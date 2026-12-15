@@ -29,6 +29,8 @@ const int MAX_SCANNED_INT = 1000000;
 const Vector MIN_FIELD_SIZE = {2, 2};
 const Vector MAX_FIELD_SIZE = {50, 30};
 
-const int MIN_BOMBS_CNT = 1;
-const int MIN_BOMBS_PERCENT = 1;
-const int MAX_BOMBS_PERCENT = 50;
+const int MIN_BOMB_PERCENT = 1;
+const int MAX_BOMB_PERCENT = 50;
+
+int getMinBombCnt(int tileCnt);
+int getMaxBombCnt(int tileCnt);

@@ -17,9 +17,9 @@ int cmdClear(LineStream& ls);
 int cmdMenu(LineStream& ls);
 
 // Returns `CMD_STATUS_SUCCESS`, `CMD_STATUS_FAIL` or `CMD_STATUS_WRONG_CMD`.
-int cmdNewGame(LineStream& ls, FieldSettings& fsettings, unsigned long long& seed);
+int cmdNewGame(LineStream& ls, Game& game);
 // Returns `CMD_STATUS_SUCCESS`, `CMD_STATUS_FAIL` or `CMD_STATUS_WRONG_CMD`.
-int cmdRestartGame(LineStream& ls);
+int cmdRestartGame(LineStream& ls, Game& game);
 
 // Returns `CMD_STATUS_SUCCESS`, `CMD_STATUS_FAIL` or `CMD_STATUS_WRONG_CMD`.
 int cmdOpenTile(LineStream& ls, Game& game);
@@ -38,6 +38,7 @@ void cmdPrintHelpForClear();
 void cmdPrintHelpForMenu();
 
 void cmdPrintHelpForNewGame();
+void cmdPrintHelpForNewGameCustom();
 void cmdPrintHelpForRestartGame();
 
 void cmdPrintHelpForOpenTile();

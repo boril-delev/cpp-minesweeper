@@ -11,12 +11,13 @@ int gameNew(Game& game, FieldSettings settings, unsigned long long seed) {
         return ERR_GAME_SIZE_TOO_LARGE;
     }
     int tileCnt = settings.size.row * settings.size.col;
-    if (settings.bombCnt < tileCnt * MIN_BOMBS_PERCENT / 100 || settings.bombCnt < MIN_BOMBS_CNT) {
+    if (settings.bombCnt < getMinBombCnt(tileCnt)) {
         return ERR_GAME_TOO_FEW_BOMBS;
     }
-    if (settings.bombCnt > tileCnt * MAX_BOMBS_PERCENT / 100) {
+    if (settings.bombCnt > getMaxBombCnt(tileCnt)) {
         return ERR_GAME_TOO_MANY_BOMBS;
     }
+    game.initialized = true;
     game.settings = settings;
     game.seed = seed;
     game.field.bombs = nullptr;
@@ -24,9 +25,12 @@ int gameNew(Game& game, FieldSettings settings, unsigned long long seed) {
     return ERR_NONE;
 }
 void gameDel(Game& game) {
-    pfieldDel(game.pfield);
-    if (fieldIsInitialized(game.field)) {
-        fieldDel(game.field);
+    if (game.initialized) {
+        pfieldDel(game.pfield);
+        if (fieldIsInitialized(game.field)) {
+            fieldDel(game.field);
+        }
+        game.initialized = false;
     }
 }
 

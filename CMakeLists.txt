@@ -14,14 +14,15 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
 endif()
 
 add_executable(minesweeper
-    src/main.cpp
-    src/game/field.cpp
-    src/game/game.cpp
-    src/game/player-field.cpp
     src/lib/vector.cpp
-    src/ui/command.cpp
+    src/lib/error.cpp
+    src/game/field.cpp
+    src/game/player-field.cpp
+    src/game/game.cpp
     src/ui/line-stream.cpp
+    src/ui/command.cpp
     src/ui/state.cpp
+    src/main.cpp
 )
 
 target_include_directories(minesweeper PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)

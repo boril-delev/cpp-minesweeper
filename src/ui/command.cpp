@@ -1,38 +1,42 @@
 #include "ui/command.h"
 #include "lib/error.h"
+#include "ui/line-stream.h"
 
 #include <iostream>
 #include <random>
 
-bool scanPos(LineStream& ls, Vector& pos) {
-    switch (lsScanInt(ls, pos.row)) {
-    case ERR_LS_NOT_A_NUM:
-        std::cout << "Error: Expected a row number." << std::endl;
-        return false;
-    case ERR_LS_NUM_TOO_LARGE:
-        std::cout << "Error: The row number is too large." << std::endl;
-        return false;
-    case ERR_LS_TRAIL_AFTER_NUM:
-        std::cout << "Error: Trailing characters after the row number." << std::endl;
-        return false;
+struct IntForScanning {
+    const char* indefiniteArticle;
+    const char* name;
+    int* val;
+};
+bool scanMultipleNums(LineStream& ls, int cnt, IntForScanning nums[]) {
+    for (int i = 0; i < cnt; i++) {
+        if (i != 0) {
+            lsSkipSpace(ls);
+        }
+        switch (lsScanInt(ls, *nums[i].val)) {
+        case ERR_LS_NOT_A_NUM:
+            std::cout << "Error: Expected " << nums[i].indefiniteArticle << " " << nums[i].name << "." << std::endl;
+            return false;
+        case ERR_LS_NUM_TOO_LARGE:
+            std::cout << "Error: The " << nums[i].name << " is too large." << std::endl;
+            return false;
+        case ERR_LS_TRAIL_AFTER_NUM:
+            std::cout << "Error: Trailing characters after the " << nums[i].name << "." << std::endl;
+            return false;
+        }
     }
-    lsSkipSpace(ls);
-
-    switch (lsScanInt(ls, pos.col)) {
-    case ERR_LS_NOT_A_NUM:
-        std::cout << "Error: Expected a column number." << std::endl;
-        return false;
-    case ERR_LS_NUM_TOO_LARGE:
-        std::cout << "Error: The column number is too large." << std::endl;
-        return false;
-    case ERR_LS_TRAIL_AFTER_NUM:
-        std::cout << "Error: Trailing characters after the column number." << std::endl;
-        return false;
-    }
-
-    // make it 0-indexed
-    pos = vecSub(pos, {1, 1});
     return true;
+}
+bool scanPos(LineStream& ls, Vector& pos) {
+    IntForScanning nums[] = {
+        {"a", "row number", &pos.row},
+        {"a", "column number", &pos.col},
+    };
+    bool result = scanMultipleNums(ls, sizeof(nums) / sizeof(nums[0]), nums);
+    pos = vecSub(pos, {1, 1});
+    return result;
 }
 
 int oneWordCmd(LineStream& ls, const char* word) {
@@ -60,45 +64,78 @@ int cmdMenu(LineStream& ls) {
     return oneWordCmd(ls, "menu");
 }
 
-int cmdNewGame(LineStream& ls, FieldSettings& fsettings, unsigned long long& seed) {
+int cmdNewGame(LineStream& ls, Game& game) {
     if (!lsSkipWord(ls, "newgame")) {
         return CMD_STATUS_WRONG_CMD;
     }
     lsSkipSpace(ls);
 
-    bool validOption = false;
+    bool chosePreset = false;
+    FieldSettings fsettings;
+    unsigned long long seed = std::random_device()();
     if (lsSkipWord(ls, "easy")) {
+        chosePreset = true;
         fsettings = FIELD_SETTINGS_EASY;
-        validOption = true;
-    }
-    if (lsSkipWord(ls, "normal")) {
+    } else if (lsSkipWord(ls, "normal")) {
+        chosePreset = true;
         fsettings = FIELD_SETTINGS_NORMAL;
-        validOption = true;
-    }
-    if (lsSkipWord(ls, "hard")) {
+    } else if (lsSkipWord(ls, "hard")) {
+        chosePreset = true;
         fsettings = FIELD_SETTINGS_HARD;
-        validOption = true;
-    }
-    if (lsSkipWord(ls, "expert")) {
+    } else if (lsSkipWord(ls, "expert")) {
+        chosePreset = true;
         fsettings = FIELD_SETTINGS_EXPERT;
-        validOption = true;
-    }
-
-    if (!validOption) {
-        std::cout << "Error: Expected \"easy\", \"normal\", \"hard\" or \"expert\" after \"newgame\"." << std::endl;
+    } else if (lsSkipWord(ls, "custom")) {
+        lsSkipSpace(ls);
+        IntForScanning nums[] = {
+            {"a", "row number", &fsettings.size.row},
+            {"a", "column number", &fsettings.size.col},
+            {"a", "mine count", &fsettings.bombCnt},
+        };
+        if (!scanMultipleNums(ls, sizeof(nums) / sizeof(nums[0]), nums)) {
+            return CMD_STATUS_FAIL;
+        }
+    } else {
+        std::cout << "Error: Expected \"easy\", \"normal\", \"hard\", \"expert\" or \"custom\" after \"newgame\"." << std::endl;
         return CMD_STATUS_FAIL;
     }
     lsSkipSpace(ls);
 
     if (!lsIsAtEnd(ls)) {
-        std::cout << "Error: Expected the end of the line after the game type." << std::endl;
+        std::cout << "Error: Expected the end of the line after the " << (chosePreset ? "game type" : "mine count") << "." << std::endl;
         return CMD_STATUS_FAIL;
     }
-    seed = std::random_device()();
+
+    Game newGame;
+    switch (gameNew(newGame, fsettings, seed)) {
+    case ERR_GAME_SIZE_TOO_SMALL:
+        std::cout << "Error: The field size is too small. The minimum is (" << MIN_FIELD_SIZE.row << ", " << MIN_FIELD_SIZE.col << ")."
+                  << std::endl;
+        return CMD_STATUS_FAIL;
+    case ERR_GAME_SIZE_TOO_LARGE:
+        std::cout << "Error: The field size is too large. The maximum is (" << MAX_FIELD_SIZE.row << ", " << MAX_FIELD_SIZE.col << ")."
+                  << std::endl;
+        return CMD_STATUS_FAIL;
+    case ERR_GAME_TOO_FEW_BOMBS:
+        std::cout << "Error: There are too few mines. The minimum is " << MIN_BOMB_PERCENT << "% (which is "
+                  << getMinBombCnt(fsettings.size.row * fsettings.size.col) << " for this field size)." << std::endl;
+        return CMD_STATUS_FAIL;
+    case ERR_GAME_TOO_MANY_BOMBS:
+        std::cout << "Error: There are too many mines. The maximum is " << MAX_BOMB_PERCENT << "% (which is "
+                  << getMaxBombCnt(fsettings.size.row * fsettings.size.col) << " for this field size)." << std::endl;
+        return CMD_STATUS_FAIL;
+    }
+    gameDel(game);
+    game = newGame;
     return CMD_STATUS_SUCCESS;
 }
-int cmdRestartGame(LineStream& ls) {
-    return oneWordCmd(ls, "restart");
+int cmdRestartGame(LineStream& ls, Game& game) {
+    int status = oneWordCmd(ls, "restart");
+    if (status == CMD_STATUS_SUCCESS) {
+        gameDel(game);
+        gameNew(game, game.settings, game.seed);
+    }
+    return status;
 }
 
 int cmdOpenTile(LineStream& ls, Game& game) {
@@ -193,6 +230,13 @@ void cmdPrintHelpForNewGame() {
     cmdPrintHelpLine("- normal");
     cmdPrintHelpLine("- hard");
     cmdPrintHelpLine("- expert");
+}
+void cmdPrintHelpForNewGameCustom() {
+    cmdPrintHelpLine("> newgame custom <rows> <columns> <mine count>");
+    cmdPrintHelpLine("Starts a new game with the selected properties.");
+    cmdPrintHelpLine("- Replace <rows> with the number of rows on the field.");
+    cmdPrintHelpLine("- Replace <columns> with the number of columns on the field.");
+    cmdPrintHelpLine("- Replace <mine count> with the number of mines on the field.");
 }
 void cmdPrintHelpForRestartGame() {
     cmdPrintHelpLine("> restart");
