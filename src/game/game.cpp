@@ -122,7 +122,7 @@ void gamePrint(Game game, PlayerSettings psettings) {
             case PFIELD_OPEN_TILE:
                 bool isBomb = game.field.bombs[row][col];
                 int adjBombCnt = fieldGetAdjCnt(game.field, {row, col}, true);
-                displaySymbol = isBomb ? psettings.openBombSymbol : (adjBombCnt == 0 ? psettings.open0Symbol : adjBombCnt + '0');
+                displaySymbol = isBomb ? psettings.openBombSymbol : (adjBombCnt == 0 ? psettings.open0Symbol : (char)(adjBombCnt + '0'));
                 break;
             }
             std::cout << " ";

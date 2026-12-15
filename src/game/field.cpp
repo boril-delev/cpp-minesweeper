@@ -21,7 +21,7 @@ void fieldNew(Field& field, FieldSettings settings, unsigned long long seed, Vec
             field.bombs[row][col] = false;
         }
     }
-    std::mt19937 rng(seed);
+    std::mt19937 rng((unsigned int)seed);
     int bombCnt = 0;
     while (bombCnt < settings.bombCnt) {
         Vector bombPos = pickRandomPos(field.size, rng);
