@@ -94,16 +94,11 @@ int cmdNewGame(LineStream& ls, FieldSettings& fsettings, unsigned long long& see
     seed = std::chrono::steady_clock::now().time_since_epoch().count();
     return CMD_STATUS_SUCCESS;
 }
-
-int cmdGameRestart(LineStream& ls, Game& game, FieldSettings fsettings, unsigned long long seed) {
-    int status = oneWordCmd(ls, "restart");
-    if (status == CMD_STATUS_SUCCESS) {
-        gameDel(game);
-        gameNew(game, fsettings, seed);
-    }
-    return status;
+int cmdRestartGame(LineStream& ls) {
+    return oneWordCmd(ls, "restart");
 }
-int cmdGameOpenTile(LineStream& ls, Game& game) {
+
+int cmdOpenTile(LineStream& ls, Game& game) {
     if (!lsIsAtInt(ls)) {
         return CMD_STATUS_WRONG_CMD;
     }
@@ -130,7 +125,7 @@ int cmdGameOpenTile(LineStream& ls, Game& game) {
 
     return CMD_STATUS_SUCCESS;
 }
-int cmdGameFlagTile(LineStream& ls, Game& game) {
+int cmdFlagTile(LineStream& ls, Game& game) {
     if (!lsSkipWord(ls, "f")) {
         return CMD_STATUS_WRONG_CMD;
     }
@@ -192,21 +187,21 @@ void cmdPrintHelpForNewGame() {
     std::cout << HELP_PREFIX << "- hard" << std::endl;
     std::cout << HELP_PREFIX << "- expert" << std::endl;
 }
-
-void cmdPrintHelpForGameRestart() {
+void cmdPrintHelpForRestartGame() {
     std::cout << HELP_PREFIX << "> restart" << std::endl;
     std::cout << HELP_PREFIX << "Restarts the game with the same mine field." << std::endl;
     std::cout << HELP_PREFIX << "Please note that there might be a slight variation in the mine placement based" << std::endl;
     std::cout << HELP_PREFIX << "on the initial tile you choose to open (since it never contains a mine)." << std::endl;
 }
-void cmdPrintHelpForGameOpenTile() {
+
+void cmdPrintHelpForOpenTile() {
     std::cout << HELP_PREFIX << "> <row> <column>" << std::endl;
     std::cout << HELP_PREFIX << "Opens the tile at the specified position." << std::endl;
     std::cout << HELP_PREFIX << "Replace <row> and <column> with the row and column of the tile you wish to open." << std::endl;
     std::cout << HELP_PREFIX << "If the tile is already open and its number equals the number of flags around it," << std::endl;
     std::cout << HELP_PREFIX << "then its adjacent tiles are open." << std::endl;
 }
-void cmdPrintHelpForGameFlagTile() {
+void cmdPrintHelpForFlagTile() {
     std::cout << HELP_PREFIX << "> f <row> <column>" << std::endl;
     std::cout << HELP_PREFIX << "Flags the tile at the specified position." << std::endl;
     std::cout << HELP_PREFIX << "Replace <row> and <column> with the row and column of the tile you wish to flag." << std::endl;

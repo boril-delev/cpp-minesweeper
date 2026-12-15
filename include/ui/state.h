@@ -2,17 +2,27 @@
 
 #include "game/game.h"
 
-const int STATE_QUIT = 0;
-const int STATE_MENU = 1;
-const int STATE_GAME = 2;
-const int STATE_GAME_OVER = 3;
+const int STATE_MENU = 0;
+const int STATE_GAME = 1;
+const int STATE_GAME_OVER = 2;
 
 struct State {
-    int id = STATE_MENU;
-    PlayerSettings psettings = PLAYER_SETTINGS_DEFAULT;
+    // One of:
+    // - `STATE_MENU`
+    // - `STATE_GAME`
+    // - `STATE_GAME_OVER`
+    int id;
+
+    bool quit;
+    bool print;
+    bool newGame;
+    bool delGame;
+
+    PlayerSettings psettings;
 
     FieldSettings fsettings;
     unsigned long long seed;
+
     Game game;
     bool victory;
 };
@@ -20,5 +30,5 @@ struct State {
 void stateNew(State& state);
 void stateDel(State& state);
 
-// Executes a command from `std::cin`.
-void stateExecCmd(State& state);
+// Reads and executes a command from `std::cin`.
+void stateHandleCmd(State& state);

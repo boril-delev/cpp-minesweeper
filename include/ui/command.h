@@ -16,13 +16,13 @@ int cmdMenu(LineStream& ls);
 
 // Returns `CMD_STATUS_SUCCESS`, `CMD_STATUS_FAIL` or `CMD_STATUS_WRONG_CMD`.
 int cmdNewGame(LineStream& ls, FieldSettings& fsettings, unsigned long long& seed);
+// Returns `CMD_STATUS_SUCCESS`, `CMD_STATUS_FAIL` or `CMD_STATUS_WRONG_CMD`.
+int cmdRestartGame(LineStream& ls);
 
 // Returns `CMD_STATUS_SUCCESS`, `CMD_STATUS_FAIL` or `CMD_STATUS_WRONG_CMD`.
-int cmdGameRestart(LineStream& ls, Game& game, FieldSettings fsettings, unsigned long long seed);
+int cmdOpenTile(LineStream& ls, Game& game);
 // Returns `CMD_STATUS_SUCCESS`, `CMD_STATUS_FAIL` or `CMD_STATUS_WRONG_CMD`.
-int cmdGameOpenTile(LineStream& ls, Game& game);
-// Returns `CMD_STATUS_SUCCESS`, `CMD_STATUS_FAIL` or `CMD_STATUS_WRONG_CMD`.
-int cmdGameFlagTile(LineStream& ls, Game& game);
+int cmdFlagTile(LineStream& ls, Game& game);
 // Returns `CMD_STATUS_SUCCESS`, `CMD_STATUS_FAIL` or `CMD_STATUS_WRONG_CMD`.
 int cmdGameHint(LineStream& ls, Game& game);
 
@@ -35,8 +35,8 @@ void cmdPrintHelpForQuit();
 void cmdPrintHelpForMenu();
 
 void cmdPrintHelpForNewGame();
+void cmdPrintHelpForRestartGame();
 
-void cmdPrintHelpForGameRestart();
-void cmdPrintHelpForGameOpenTile();
-void cmdPrintHelpForGameFlagTile();
+void cmdPrintHelpForOpenTile();
+void cmdPrintHelpForFlagTile();
 void cmdPrintHelpForGameHint();

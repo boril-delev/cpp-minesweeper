@@ -10,6 +10,7 @@ struct LineStream {
 // - `ERR_LS_UNEXPECTED_EOF` if the input in `std::cin` ends.
 // - `ERR_NONE` otherwise.
 int lsNew(LineStream& ls);
+void lsNewFromStr(LineStream& ls, const char* str);
 void lsDel(LineStream& ls);
 
 bool lsIsAtEnd(LineStream ls);

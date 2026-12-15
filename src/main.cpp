@@ -3,8 +3,8 @@
 int main() {
     State state;
     stateNew(state);
-    while (state.id != STATE_QUIT) {
-        stateExecCmd(state);
+    while (!state.quit) {
+        stateHandleCmd(state);
     }
     stateDel(state);
     return 0;

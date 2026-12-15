@@ -3,6 +3,15 @@
 
 #include <iostream>
 
+void copy(char* dst, const char* src) {
+    while (*src != '\0') {
+        *dst = *src;
+        dst++;
+        src++;
+    }
+    *dst = '\0';
+}
+
 int lsNew(LineStream& ls) {
     char* line = new char[MAX_LINE_LEN + 1]{};
     std::cin.getline(line, MAX_LINE_LEN + 1);
@@ -17,8 +26,15 @@ int lsNew(LineStream& ls) {
         while (std::cin.get(c) && c != '\n') {}
         return ERR_LS_LINE_TOO_LONG;
     }
-    ls = {line, line};
+    ls.line = line;
+    ls.cursor = ls.line;
     return ERR_NONE;
+}
+void lsNewFromStr(LineStream& ls, const char* str) {
+    char* line = new char[MAX_LINE_LEN + 1]{};
+    copy(line, str);
+    ls.line = line;
+    ls.cursor = ls.line;
 }
 void lsDel(LineStream& ls) {
     delete[] ls.line;
