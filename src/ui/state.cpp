@@ -237,7 +237,8 @@ void handleCmd(State& state, LineStream& ls) {
     }
     if (lsIsAtEnd(ls)) {
         std::cout << "Error: Empty input." << std::endl;
-    } else {
+    }
+    else {
         std::cout << "Error: Unknown command." << std::endl;
     }
 }
@@ -248,7 +249,9 @@ void stateNew(State& state) {
     state.psettings = PLAYER_SETTINGS_DEFAULT;
     print(state);
 }
-void stateDel(State& /*state*/) {}
+void stateDel(State& /*state*/) {
+    // State owns no dynamic memory, so there is nothing to free
+}
 
 void stateHandleCmd(State& state) {
     std::cout << "> ";

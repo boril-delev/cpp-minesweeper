@@ -20,10 +20,12 @@ int lsNew(LineStream& ls) {
         if (std::cin.eof()) {
             return ERR_LS_UNEXPECTED_EOF;
         }
-        // the line is too long: clear the error and discard the rest of the line
+        // The line is too long - clear the error and discard the rest of the line.
         std::cin.clear();
         char c;
-        while (std::cin.get(c) && c != '\n') {}
+        while (std::cin.get(c) && c != '\n') {
+            // Skip the characters until the end of the line.
+        }
         return ERR_LS_LINE_TOO_LONG;
     }
     ls.line = line;

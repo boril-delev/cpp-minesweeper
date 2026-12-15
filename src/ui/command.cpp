@@ -77,16 +77,20 @@ int cmdNewGame(LineStream& ls, Game& game) {
     if (lsSkipWord(ls, "easy")) {
         chosePreset = true;
         fsettings = FIELD_SETTINGS_EASY;
-    } else if (lsSkipWord(ls, "normal")) {
+    }
+    else if (lsSkipWord(ls, "normal")) {
         chosePreset = true;
         fsettings = FIELD_SETTINGS_NORMAL;
-    } else if (lsSkipWord(ls, "hard")) {
+    }
+    else if (lsSkipWord(ls, "hard")) {
         chosePreset = true;
         fsettings = FIELD_SETTINGS_HARD;
-    } else if (lsSkipWord(ls, "expert")) {
+    }
+    else if (lsSkipWord(ls, "expert")) {
         chosePreset = true;
         fsettings = FIELD_SETTINGS_EXPERT;
-    } else if (lsSkipWord(ls, "custom")) {
+    }
+    else if (lsSkipWord(ls, "custom")) {
         lsSkipSpace(ls);
         IntForScanning nums[] = {
             {"a", "row number", &fsettings.size.row},
@@ -96,7 +100,8 @@ int cmdNewGame(LineStream& ls, Game& game) {
         if (!scanMultipleNums(ls, sizeof(nums) / sizeof(nums[0]), nums)) {
             return CMD_STATUS_FAIL;
         }
-    } else {
+    }
+    else {
         std::cout << "Error: Expected \"easy\", \"normal\", \"hard\", \"expert\" or \"custom\" after \"newgame\"." << std::endl;
         return CMD_STATUS_FAIL;
     }

@@ -162,7 +162,8 @@ int gameOpenTile(Game& game, Vector pos) {
     }
     if (symbol == PFIELD_CLOSED_TILE) {
         openTile(game, pos);
-    } else if (symbol == PFIELD_OPEN_TILE) {
+    }
+    else if (symbol == PFIELD_OPEN_TILE) {
         int bombCnt = fieldGetAdjCnt(game.field, pos, true);
         int flagCnt = pfieldGetAdjCnt(game.pfield, pos, PFIELD_FLAGGED_TILE);
         if (flagCnt == bombCnt) {
