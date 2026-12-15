@@ -1,3 +1,19 @@
+/**
+ *
+ * Solution to course project # 4
+ * Introduction to programming course
+ * Faculty of Mathematics and Informatics of Sofia University
+ * Winter semester 2026/2027
+ *
+ * @author Boril Delev
+ * @idnumber 5MI0600694
+ * @compiler GCC
+ *
+ * Implements a function for every command and a function for printing every command's description
+ * as it appears in the help menu.
+ *
+ */
+
 #include "ui/command.h"
 #include "lib/error.h"
 #include "ui/line-stream.h"

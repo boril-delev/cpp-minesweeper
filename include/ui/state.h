@@ -1,3 +1,19 @@
+/**
+ *
+ * Solution to course project # 4
+ * Introduction to programming course
+ * Faculty of Mathematics and Informatics of Sofia University
+ * Winter semester 2026/2027
+ *
+ * @author Boril Delev
+ * @idnumber 5MI0600694
+ * @compiler GCC
+ *
+ * Contains `State` (the program state - menu, game or game over). It also defines a function for
+ * handling a line from `std::cin`.
+ *
+ */
+
 #pragma once
 
 #include "game/game.h"

@@ -1,3 +1,19 @@
+/**
+ *
+ * Solution to course project # 4
+ * Introduction to programming course
+ * Faculty of Mathematics and Informatics of Sofia University
+ * Winter semester 2026/2027
+ *
+ * @author Boril Delev
+ * @idnumber 5MI0600694
+ * @compiler GCC
+ *
+ * Contains `Field` (the hidden mine field) and `FieldSettings` (the field data used for its
+ * generation) with some difficulty presets. It also defines some functions for `Field`.
+ *
+ */
+
 #pragma once
 
 #include "lib/vector.h"

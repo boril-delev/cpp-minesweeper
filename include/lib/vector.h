@@ -1,3 +1,19 @@
+/**
+ *
+ * Solution to course project # 4
+ * Introduction to programming course
+ * Faculty of Mathematics and Informatics of Sofia University
+ * Winter semester 2026/2027
+ *
+ * @author Boril Delev
+ * @idnumber 5MI0600694
+ * @compiler GCC
+ *
+ * Contains `Vector` (2D vector with `row` and `col` instead of `x` and `y`) and a list of adjacent
+ * tile offsets. It also defines some functions for `Vector`.
+ *
+ */
+
 #pragma once
 
 struct Vector {

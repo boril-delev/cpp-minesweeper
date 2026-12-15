@@ -1,3 +1,18 @@
+/**
+ *
+ * Solution to course project # 4
+ * Introduction to programming course
+ * Faculty of Mathematics and Informatics of Sofia University
+ * Winter semester 2026/2027
+ *
+ * @author Boril Delev
+ * @idnumber 5MI0600694
+ * @compiler GCC
+ *
+ * Implements some functions for processing the input including reading a word and a number.
+ *
+ */
+
 #include "ui/line-stream.h"
 #include "lib/error.h"
 

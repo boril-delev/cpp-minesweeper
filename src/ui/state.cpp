@@ -1,3 +1,19 @@
+/**
+ *
+ * Solution to course project # 4
+ * Introduction to programming course
+ * Faculty of Mathematics and Informatics of Sofia University
+ * Winter semester 2026/2027
+ *
+ * @author Boril Delev
+ * @idnumber 5MI0600694
+ * @compiler GCC
+ *
+ * Implements some helper functions for the UI (clearing the screen, printing a title, etc.) and for
+ * each command's impact on `State`.
+ *
+ */
+
 #include "ui/state.h"
 #include "ui/command.h"
 #include "ui/line-stream.h"
