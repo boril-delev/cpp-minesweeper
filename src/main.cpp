@@ -19,7 +19,7 @@ int main() {
     State state;
     stateNew(state);
     while (!state.quit) {
-        stateHandleCmd(state);
+        stateHandleLine(state);
     }
     stateDel(state);
     return 0;

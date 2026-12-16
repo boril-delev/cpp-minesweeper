@@ -155,7 +155,7 @@ int cmdRestartGame(LineStream& ls, Game& game) {
     int status = oneWordCmd(ls, "restart");
     if (status == CMD_STATUS_SUCCESS) {
         gameDel(game);
-        gameNew(game, game.settings, game.seed);
+        gameNew(game, game.fsettings, game.seed);
     }
     return status;
 }

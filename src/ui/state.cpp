@@ -273,7 +273,7 @@ void stateDel(State& /*state*/) {
     // State owns no dynamic memory, so there is nothing to free
 }
 
-void stateHandleCmd(State& state) {
+void stateHandleLine(State& state) {
     std::cout << "> ";
     LineStream ls;
     switch (lsNew(ls)) {

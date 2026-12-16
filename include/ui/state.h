@@ -42,5 +42,5 @@ struct State {
 void stateNew(State& state);
 void stateDel(State& state);
 
-// Reads and executes a command from `std::cin`.
-void stateHandleCmd(State& state);
+// Reads and executes a line from `std::cin`.
+void stateHandleLine(State& state);
