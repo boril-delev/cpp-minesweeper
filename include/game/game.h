@@ -20,7 +20,7 @@
 #include "game/player-field.h"
 
 struct Game {
-    bool initialized = false;
+    bool isInitialized = false;
     FieldSettings fsettings;
     unsigned long long seed;
     Field field;

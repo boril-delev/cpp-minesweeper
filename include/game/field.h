@@ -30,11 +30,10 @@ const FieldSettings FIELD_SETTINGS_EXPERT = {{20, 30}, 130};
 
 // The secret field data - which tiles are bombs.
 struct Field {
+    bool isInitialized = false;
     Vector size;
     bool** bombs;
 };
-
-bool fieldIsInitialized(Field field);
 
 void fieldNew(Field& field, FieldSettings settings, unsigned long long seed, Vector clickPos);
 void fieldDel(Field& field);

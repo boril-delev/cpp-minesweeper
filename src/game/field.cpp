@@ -17,10 +17,6 @@
 
 #include <random>
 
-bool fieldIsInitialized(Field field) {
-    return field.bombs != nullptr;
-}
-
 Vector pickRandomPos(Vector size, std::mt19937& rng) {
     int row = rng() % size.row;
     int col = rng() % size.col;
@@ -28,6 +24,7 @@ Vector pickRandomPos(Vector size, std::mt19937& rng) {
 }
 
 void fieldNew(Field& field, FieldSettings settings, unsigned long long seed, Vector clickPos) {
+    field.isInitialized = true;
     field.size = settings.size;
     field.bombs = new bool*[field.size.row];
     for (int row = 0; row < field.size.row; row++) {
@@ -48,10 +45,13 @@ void fieldNew(Field& field, FieldSettings settings, unsigned long long seed, Vec
     }
 }
 void fieldDel(Field& field) {
-    for (int row = 0; row < field.size.row; row++) {
-        delete[] field.bombs[row];
+    if (field.isInitialized) {
+        for (int row = 0; row < field.size.row; row++) {
+            delete[] field.bombs[row];
+        }
+        delete[] field.bombs;
+        field.isInitialized = false;
     }
-    delete[] field.bombs;
 }
 
 int fieldGetAdjCnt(Field field, Vector pos, bool bomb) {

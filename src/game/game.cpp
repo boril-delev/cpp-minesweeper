@@ -33,25 +33,22 @@ int gameNew(Game& game, FieldSettings fsettings, unsigned long long seed) {
     if (fsettings.bombCnt > getMaxBombCnt(tileCnt)) {
         return ERR_GAME_TOO_MANY_BOMBS;
     }
-    game.initialized = true;
+    game.isInitialized = true;
     game.fsettings = fsettings;
     game.seed = seed;
-    game.field.bombs = nullptr;
     pfieldNew(game.pfield, fsettings.size);
     return ERR_NONE;
 }
 void gameDel(Game& game) {
-    if (game.initialized) {
+    if (game.isInitialized) {
         pfieldDel(game.pfield);
-        if (fieldIsInitialized(game.field)) {
-            fieldDel(game.field);
-        }
-        game.initialized = false;
+        fieldDel(game.field);
+        game.isInitialized = false;
     }
 }
 
 bool gameIsWon(Game game) {
-    if (!fieldIsInitialized(game.field)) {
+    if (!game.field.isInitialized) {
         return false;
     }
     for (int row = 0; row < game.fsettings.size.row; row++) {
@@ -64,7 +61,7 @@ bool gameIsWon(Game game) {
     return true;
 }
 bool gameIsLost(Game game) {
-    if (!fieldIsInitialized(game.field)) {
+    if (!game.field.isInitialized) {
         return false;
     }
     for (int row = 0; row < game.fsettings.size.row; row++) {
@@ -173,7 +170,7 @@ int gameOpenTile(Game& game, Vector pos) {
     if (symbol == PFIELD_FLAGGED_TILE) {
         return ERR_GAME_OPEN_TILE_IS_FLAGGED;
     }
-    if (!fieldIsInitialized(game.field)) {
+    if (!game.field.isInitialized) {
         fieldNew(game.field, game.fsettings, game.seed, pos);
     }
     if (symbol == PFIELD_CLOSED_TILE) {
