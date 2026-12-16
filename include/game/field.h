@@ -36,7 +36,8 @@ struct Field {
     bool** bombs;
 };
 
-// Places the bombs randomly (a bomb is never on the click position). Sets `field.isInitialized` to `true`.
+// Places the bombs randomly (a bomb is never on the click position). Sets `field.isInitialized` to
+// `true`.
 void fieldNew(Field& field, FieldSettings settings, unsigned long long seed, Vector clickPos);
 // If `field.isInitialized` is `false`, it does nothing. Otherwise, it frees the memory and sets
 // `field.isInitialized` to `false`.

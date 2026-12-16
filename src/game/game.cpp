@@ -78,7 +78,8 @@ int digitsCnt(int x) {
     do {
         x /= 10;
         digitsCnt++;
-    } while (x > 0);
+    }
+    while (x > 0);
     return digitsCnt;
 }
 Vector digitsCnt(Vector v) {
@@ -102,15 +103,13 @@ char symbolAt(Game game, Vector pos, PlayerSettings psettings) {
     switch (symbol) {
     case PFIELD_CLOSED_TILE:
         return psettings.closedSymbol;
-        break;
     case PFIELD_FLAGGED_TILE:
         return psettings.flaggedSymbol;
-        break;
     case PFIELD_OPEN_TILE:
         bool bomb = game.field.bombs[pos.row][pos.col];
         int adjBombCnt = fieldGetAdjCnt(game.field, pos, true);
-        return bomb ? psettings.openBombSymbol : (adjBombCnt == 0 ? psettings.open0Symbol : (char)(adjBombCnt + '0'));
-        break;
+        return bomb ? psettings.openBombSymbol
+                    : (adjBombCnt == 0 ? psettings.open0Symbol : (char)(adjBombCnt + '0'));
     }
     return '?'; // unreachable
 }
@@ -213,7 +212,8 @@ int gameFlagTile(Game& game, Vector pos) {
     if (symbol == PFIELD_OPEN_TILE) {
         return ERR_GAME_FLAGGED_TILE_IS_OPEN;
     }
-    game.pfield.symbols[pos.row][pos.col] = (symbol == PFIELD_FLAGGED_TILE ? PFIELD_CLOSED_TILE : PFIELD_FLAGGED_TILE);
+    game.pfield.symbols[pos.row][pos.col] =
+        (symbol == PFIELD_FLAGGED_TILE ? PFIELD_CLOSED_TILE : PFIELD_FLAGGED_TILE);
     return ERR_NONE;
 }
 

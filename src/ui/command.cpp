@@ -33,13 +33,15 @@ bool scanMultipleNums(LineStream& ls, int cnt, IntForScanning nums[]) {
         }
         switch (lsScanInt(ls, *nums[i].val)) {
         case ERR_LS_NOT_A_NUM:
-            std::cout << "Error: Expected " << nums[i].indefiniteArticle << " " << nums[i].name << "." << std::endl;
+            std::cout << "Error: Expected " << nums[i].indefiniteArticle << " " << nums[i].name
+                      << "." << std::endl;
             return false;
         case ERR_LS_NUM_TOO_LARGE:
             std::cout << "Error: The " << nums[i].name << " is too large." << std::endl;
             return false;
         case ERR_LS_TRAIL_AFTER_NUM:
-            std::cout << "Error: Trailing characters after the " << nums[i].name << "." << std::endl;
+            std::cout << "Error: Trailing characters after the " << nums[i].name << "."
+                      << std::endl;
             return false;
         }
     }
@@ -118,33 +120,38 @@ int cmdNewGame(LineStream& ls, Game& game) {
         }
     }
     else {
-        std::cout << "Error: Expected \"easy\", \"normal\", \"hard\", \"expert\" or \"custom\" after \"newgame\"." << std::endl;
+        std::cout << "Error: Expected \"easy\", \"normal\", \"hard\", \"expert\" or \"custom\" "
+                     "after \"newgame\"."
+                  << std::endl;
         return CMD_STATUS_FAIL;
     }
     lsSkipSpace(ls);
 
     if (!lsIsAtEnd(ls)) {
-        std::cout << "Error: Expected the end of the line after the " << (chosePreset ? "game type" : "mine count") << "." << std::endl;
+        std::cout << "Error: Expected the end of the line after the "
+                  << (chosePreset ? "game type" : "mine count") << "." << std::endl;
         return CMD_STATUS_FAIL;
     }
 
     Game newGame;
     switch (gameNew(newGame, fsettings, seed)) {
     case ERR_GAME_SIZE_TOO_SMALL:
-        std::cout << "Error: The field size is too small. The minimum is (" << MIN_FIELD_SIZE.row << ", " << MIN_FIELD_SIZE.col << ")."
-                  << std::endl;
+        std::cout << "Error: The field size is too small. The minimum is (" << MIN_FIELD_SIZE.row
+                  << ", " << MIN_FIELD_SIZE.col << ")." << std::endl;
         return CMD_STATUS_FAIL;
     case ERR_GAME_SIZE_TOO_LARGE:
-        std::cout << "Error: The field size is too large. The maximum is (" << MAX_FIELD_SIZE.row << ", " << MAX_FIELD_SIZE.col << ")."
-                  << std::endl;
+        std::cout << "Error: The field size is too large. The maximum is (" << MAX_FIELD_SIZE.row
+                  << ", " << MAX_FIELD_SIZE.col << ")." << std::endl;
         return CMD_STATUS_FAIL;
     case ERR_GAME_TOO_FEW_BOMBS:
-        std::cout << "Error: There are too few mines. The minimum is " << MIN_BOMB_PERCENT << "% (which is "
-                  << getMinBombCnt(fsettings.size) << " for this field size)." << std::endl;
+        std::cout << "Error: There are too few mines. The minimum is " << MIN_BOMB_PERCENT
+                  << "% (which is " << getMinBombCnt(fsettings.size) << " for this field size)."
+                  << std::endl;
         return CMD_STATUS_FAIL;
     case ERR_GAME_TOO_MANY_BOMBS:
-        std::cout << "Error: There are too many mines. The maximum is " << MAX_BOMB_PERCENT << "% (which is "
-                  << getMaxBombCnt(fsettings.size) << " for this field size)." << std::endl;
+        std::cout << "Error: There are too many mines. The maximum is " << MAX_BOMB_PERCENT
+                  << "% (which is " << getMaxBombCnt(fsettings.size) << " for this field size)."
+                  << std::endl;
         return CMD_STATUS_FAIL;
     }
     gameDel(game);
@@ -263,21 +270,25 @@ void cmdPrintHelpForNewGameCustom() {
 void cmdPrintHelpForRestartGame() {
     cmdPrintHelpLine("> restart");
     cmdPrintHelpLine("Restarts the game with the same mine field.");
-    cmdPrintHelpLine("Please note that there might be a slight variation in the mine placement based");
+    cmdPrintHelpLine(
+        "Please note that there might be a slight variation in the mine placement based");
     cmdPrintHelpLine("on the initial tile you choose to open (since it never contains a mine).");
 }
 
 void cmdPrintHelpForOpenTile() {
     cmdPrintHelpLine("> <row> <column>");
     cmdPrintHelpLine("Opens the tile at the specified position.");
-    cmdPrintHelpLine("Replace <row> and <column> with the row and column of the tile you wish to open.");
-    cmdPrintHelpLine("If the tile is already open and its number equals the number of flags around it,");
+    cmdPrintHelpLine(
+        "Replace <row> and <column> with the row and column of the tile you wish to open.");
+    cmdPrintHelpLine(
+        "If the tile is already open and its number equals the number of flags around it,");
     cmdPrintHelpLine("then its adjacent tiles are open.");
 }
 void cmdPrintHelpForFlagTile() {
     cmdPrintHelpLine("> f <row> <column>");
     cmdPrintHelpLine("Flags the tile at the specified position.");
-    cmdPrintHelpLine("Replace <row> and <column> with the row and column of the tile you wish to flag.");
+    cmdPrintHelpLine(
+        "Replace <row> and <column> with the row and column of the tile you wish to flag.");
     cmdPrintHelpLine("If the tile is already flagged, it gets unflagged.");
 }
 void cmdPrintHelpForGameHint() {
