@@ -148,7 +148,7 @@ void gamePrint(Game game, PlayerSettings psettings) {
 
     int bombCnt = game.fsettings.bombCnt;
     int flaggedCnt = pfieldGetCnt(game.pfield, PFIELD_FLAGGED_TILE);
-    std::cout << "Bombs remaining: " << bombCnt - flaggedCnt << std::endl;
+    std::cout << "Mines remaining: " << bombCnt - flaggedCnt << std::endl;
 }
 
 void openAdjTiles(Game& game, Vector pos);
