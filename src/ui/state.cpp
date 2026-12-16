@@ -85,7 +85,6 @@ void handleGameOver(State& state) {
     if (won || lost) {
         state.id = STATE_GAME_OVER;
         state.victory = !lost;
-        print(state);
         return;
     }
 }
@@ -165,8 +164,8 @@ bool handleRestartGameCmd(State& state, LineStream& ls) {
 bool handleOpenTileCmd(State& state, LineStream& ls) {
     switch (cmdOpenTile(ls, state.game)) {
     case CMD_STATUS_SUCCESS:
-        print(state);
         handleGameOver(state);
+        print(state);
         // FALLTHROUGH
     case CMD_STATUS_FAIL:
         return true;
@@ -186,8 +185,8 @@ bool handleFlagTileCmd(State& state, LineStream& ls) {
 bool handleGameHintCmd(State& state, LineStream& ls) {
     switch (cmdGameHint(ls, state.game)) {
     case CMD_STATUS_SUCCESS:
-        print(state);
         handleGameOver(state);
+        print(state);
         // FALLTHROUGH
     case CMD_STATUS_FAIL:
         return true;
