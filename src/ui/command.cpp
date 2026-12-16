@@ -83,15 +83,11 @@ int cmdMenu(LineStream& ls) {
     return oneWordCmd(ls, "menu");
 }
 
-int cmdNewGame(LineStream& ls, Game& game) {
-    if (!lsSkipWord(ls, "newgame")) {
-        return CMD_STATUS_WRONG_CMD;
-    }
-    lsSkipSpace(ls);
-
-    bool chosePreset = false;
-    FieldSettings fsettings;
-    unsigned long long seed = (unsigned long long)std::time(nullptr);
+// Returns true if it succeeds.
+bool cmdNewGameScanData(LineStream& ls, bool& chosePreset, FieldSettings& fsettings,
+                        unsigned long long& seed) {
+    chosePreset = false;
+    seed = (unsigned long long)std::time(nullptr);
     if (lsSkipWord(ls, "easy")) {
         chosePreset = true;
         fsettings = FIELD_SETTINGS_EASY;
@@ -116,13 +112,54 @@ int cmdNewGame(LineStream& ls, Game& game) {
             {"a", "mine count", &fsettings.bombCnt},
         };
         if (!scanMultipleNums(ls, sizeof(nums) / sizeof(nums[0]), nums)) {
-            return CMD_STATUS_FAIL;
+            return false;
         }
     }
     else {
         std::cout << "Error: Expected \"easy\", \"normal\", \"hard\", \"expert\" or \"custom\" "
                      "after \"newgame\"."
                   << std::endl;
+        return false;
+    }
+    return true;
+}
+// Returns true if it succeeds.
+bool cmdNewGameMakeGame(Game& game, FieldSettings fsettings, unsigned long long seed) {
+    Game newGame;
+    switch (gameNew(newGame, fsettings, seed)) {
+    case ERR_GAME_SIZE_TOO_SMALL:
+        std::cout << "Error: The field size is too small. The minimum is (" << MIN_FIELD_SIZE.row
+                  << ", " << MIN_FIELD_SIZE.col << ")." << std::endl;
+        return false;
+    case ERR_GAME_SIZE_TOO_LARGE:
+        std::cout << "Error: The field size is too large. The maximum is (" << MAX_FIELD_SIZE.row
+                  << ", " << MAX_FIELD_SIZE.col << ")." << std::endl;
+        return false;
+    case ERR_GAME_TOO_FEW_BOMBS:
+        std::cout << "Error: There are too few mines. The minimum is " << MIN_BOMB_PERCENT
+                  << "% (which is " << getMinBombCnt(fsettings.size) << " for this field size)."
+                  << std::endl;
+        return false;
+    case ERR_GAME_TOO_MANY_BOMBS:
+        std::cout << "Error: There are too many mines. The maximum is " << MAX_BOMB_PERCENT
+                  << "% (which is " << getMaxBombCnt(fsettings.size) << " for this field size)."
+                  << std::endl;
+        return false;
+    }
+    gameDel(game);
+    game = newGame;
+    return true;
+}
+int cmdNewGame(LineStream& ls, Game& game) {
+    if (!lsSkipWord(ls, "newgame")) {
+        return CMD_STATUS_WRONG_CMD;
+    }
+    lsSkipSpace(ls);
+
+    bool chosePreset;
+    FieldSettings fsettings;
+    unsigned long long seed;
+    if (!cmdNewGameScanData(ls, chosePreset, fsettings, seed)) {
         return CMD_STATUS_FAIL;
     }
     lsSkipSpace(ls);
@@ -133,30 +170,7 @@ int cmdNewGame(LineStream& ls, Game& game) {
         return CMD_STATUS_FAIL;
     }
 
-    Game newGame;
-    switch (gameNew(newGame, fsettings, seed)) {
-    case ERR_GAME_SIZE_TOO_SMALL:
-        std::cout << "Error: The field size is too small. The minimum is (" << MIN_FIELD_SIZE.row
-                  << ", " << MIN_FIELD_SIZE.col << ")." << std::endl;
-        return CMD_STATUS_FAIL;
-    case ERR_GAME_SIZE_TOO_LARGE:
-        std::cout << "Error: The field size is too large. The maximum is (" << MAX_FIELD_SIZE.row
-                  << ", " << MAX_FIELD_SIZE.col << ")." << std::endl;
-        return CMD_STATUS_FAIL;
-    case ERR_GAME_TOO_FEW_BOMBS:
-        std::cout << "Error: There are too few mines. The minimum is " << MIN_BOMB_PERCENT
-                  << "% (which is " << getMinBombCnt(fsettings.size) << " for this field size)."
-                  << std::endl;
-        return CMD_STATUS_FAIL;
-    case ERR_GAME_TOO_MANY_BOMBS:
-        std::cout << "Error: There are too many mines. The maximum is " << MAX_BOMB_PERCENT
-                  << "% (which is " << getMaxBombCnt(fsettings.size) << " for this field size)."
-                  << std::endl;
-        return CMD_STATUS_FAIL;
-    }
-    gameDel(game);
-    game = newGame;
-    return CMD_STATUS_SUCCESS;
+    return cmdNewGameMakeGame(game, fsettings, seed) ? CMD_STATUS_SUCCESS : CMD_STATUS_FAIL;
 }
 int cmdRestartGame(LineStream& ls, Game& game) {
     int status = oneWordCmd(ls, "restart");
