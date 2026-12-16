@@ -18,6 +18,7 @@
 
 #include "lib/vector.h"
 
+// The field data used for generating a field.
 struct FieldSettings {
     Vector size;
     int bombCnt;
@@ -28,14 +29,17 @@ const FieldSettings FIELD_SETTINGS_NORMAL = {{16, 16},  40};
 const FieldSettings FIELD_SETTINGS_HARD   = {{16, 30},  99};
 const FieldSettings FIELD_SETTINGS_EXPERT = {{20, 30}, 130};
 
-// The secret field data - which tiles are bombs.
+// The hidden field data - which tiles are bombs.
 struct Field {
     bool isInitialized = false;
     Vector size;
     bool** bombs;
 };
 
+// Places the bombs randomly (a bomb is never on the click position). Sets `field.isInitialized` to `true`.
 void fieldNew(Field& field, FieldSettings settings, unsigned long long seed, Vector clickPos);
+// If `field.isInitialized` is `false`, it does nothing. Otherwise, it frees the memory and sets
+// `field.isInitialized` to `false`.
 void fieldDel(Field& field);
 
 // If `bomb` is `true`, returns the number of tiles around `pos` which contain a bomb.

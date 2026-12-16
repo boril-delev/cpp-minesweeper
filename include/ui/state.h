@@ -9,7 +9,7 @@
  * @idnumber 5MI0600694
  * @compiler GCC
  *
- * Contains `State` (the program state - menu, game or game over). It also defines a function for
+ * Contains `State` (the program's state - menu, game or game over). It also defines a function for
  * handling a line from `std::cin`.
  *
  */
@@ -22,6 +22,7 @@ const int STATE_MENU = 0;
 const int STATE_GAME = 1;
 const int STATE_GAME_OVER = 2;
 
+// Represents the program's state.
 struct State {
     // One of:
     // - `STATE_MENU`
@@ -42,5 +43,5 @@ struct State {
 void stateNew(State& state);
 void stateDel(State& state);
 
-// Reads and executes a line from `std::cin`.
+// Reads a line from `std::cin`, executes the command and prints the output.
 void stateHandleLine(State& state);

@@ -27,8 +27,11 @@ struct Game {
     PlayerField pfield;
 };
 
-// Returns `ERR_NONE`, `ERR_GAME_SIZE_TOO_SMALL`, `ERR_GAME_SIZE_TOO_LARGE`, `ERR_GAME_TOO_FEW_BOMBS` or `ERR_GAME_TOO_MANY_BOMBS`.
+// Returns `ERR_NONE`, `ERR_GAME_SIZE_TOO_SMALL`, `ERR_GAME_SIZE_TOO_LARGE`,
+// `ERR_GAME_TOO_FEW_BOMBS` or `ERR_GAME_TOO_MANY_BOMBS`. Sets `game.isInitialized` to `true`.
 int gameNew(Game& game, FieldSettings fsettings, unsigned long long seed);
+// If `game.isInitialized` is `false`, it does nothing. Otherwise, it frees the memory and sets
+// `game.isInitialized` to `false`.
 void gameDel(Game& game);
 
 bool gameIsWon(Game game);

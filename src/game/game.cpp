@@ -26,11 +26,10 @@ int gameNew(Game& game, FieldSettings fsettings, unsigned long long seed) {
     if (fsettings.size.row > MAX_FIELD_SIZE.row || fsettings.size.col > MAX_FIELD_SIZE.col) {
         return ERR_GAME_SIZE_TOO_LARGE;
     }
-    int tileCnt = fsettings.size.row * fsettings.size.col;
-    if (fsettings.bombCnt < getMinBombCnt(tileCnt)) {
+    if (fsettings.bombCnt < getMinBombCnt(fsettings.size)) {
         return ERR_GAME_TOO_FEW_BOMBS;
     }
-    if (fsettings.bombCnt > getMaxBombCnt(tileCnt)) {
+    if (fsettings.bombCnt > getMaxBombCnt(fsettings.size)) {
         return ERR_GAME_TOO_MANY_BOMBS;
     }
     game.isInitialized = true;
@@ -90,13 +89,30 @@ void printRepeat(char c, int cnt) {
         std::cout << c;
     }
 }
-void printWithPadding(char x, int padding) {
-    printRepeat(' ', padding - 1);
+void printWithPadding(char x, int totalWidth) {
+    printRepeat(' ', totalWidth - 1);
     std::cout << x;
 }
-void printWithPadding(int x, int padding) {
-    printRepeat(' ', padding - digitsCnt(x));
+void printWithPadding(int x, int totalWidth) {
+    printRepeat(' ', totalWidth - digitsCnt(x));
     std::cout << x;
+}
+char symbolAt(Game game, Vector pos, PlayerSettings psettings) {
+    char symbol = game.pfield.symbols[pos.row][pos.col];
+    switch (symbol) {
+    case PFIELD_CLOSED_TILE:
+        return psettings.closedSymbol;
+        break;
+    case PFIELD_FLAGGED_TILE:
+        return psettings.flaggedSymbol;
+        break;
+    case PFIELD_OPEN_TILE:
+        bool bomb = game.field.bombs[pos.row][pos.col];
+        int adjBombCnt = fieldGetAdjCnt(game.field, pos, true);
+        return bomb ? psettings.openBombSymbol : (adjBombCnt == 0 ? psettings.open0Symbol : (char)(adjBombCnt + '0'));
+        break;
+    }
+    return '?'; // unreachable
 }
 void gamePrint(Game game, PlayerSettings psettings) {
     Vector sizeDigitsCnt = {digitsCnt(game.fsettings.size)};
@@ -110,6 +126,7 @@ void gamePrint(Game game, PlayerSettings psettings) {
         printWithPadding(col + 1, sizeDigitsCnt.col);
     }
     std::cout << std::endl;
+    // prints the border below the first row
     printRepeat('-', sizeDigitsCnt.row + 1);
     std::cout << "+";
     for (int col = 0; col < game.fsettings.size.col; col++) {
@@ -123,27 +140,15 @@ void gamePrint(Game game, PlayerSettings psettings) {
         printWithPadding(row + 1, sizeDigitsCnt.row + 1);
         std::cout << "|";
         for (int col = 0; col < game.fsettings.size.col; col++) {
-            char symbol = game.pfield.symbols[row][col];
-            char displaySymbol = symbol;
-            switch (symbol) {
-            case PFIELD_CLOSED_TILE:
-                displaySymbol = psettings.closedSymbol;
-                break;
-            case PFIELD_FLAGGED_TILE:
-                displaySymbol = psettings.flaggedSymbol;
-                break;
-            case PFIELD_OPEN_TILE:
-                bool isBomb = game.field.bombs[row][col];
-                int adjBombCnt = fieldGetAdjCnt(game.field, {row, col}, true);
-                displaySymbol = isBomb ? psettings.openBombSymbol : (adjBombCnt == 0 ? psettings.open0Symbol : (char)(adjBombCnt + '0'));
-                break;
-            }
             std::cout << " ";
-            printWithPadding(displaySymbol, sizeDigitsCnt.col);
+            printWithPadding(symbolAt(game, {row, col}, psettings), sizeDigitsCnt.col);
         }
         std::cout << std::endl;
     }
-    std::cout << "Bombs remaining: " << game.fsettings.bombCnt - pfieldGetCnt(game.pfield, PFIELD_FLAGGED_TILE) << std::endl;
+
+    int bombCnt = game.fsettings.bombCnt;
+    int flaggedCnt = pfieldGetCnt(game.pfield, PFIELD_FLAGGED_TILE);
+    std::cout << "Bombs remaining: " << bombCnt - flaggedCnt << std::endl;
 }
 
 void openAdjTiles(Game& game, Vector pos);
@@ -155,9 +160,12 @@ void openTile(Game& game, Vector pos) {
     }
 }
 void openAdjTiles(Game& game, Vector pos) {
-    for (int i = 0; i < ADJ_OFFSET_CNT; i++) {
-        Vector adjPos = vecAdd(pos, ADJ_OFFSETS[i]);
-        if (vecIsInBounds(game.fsettings.size, adjPos) && game.pfield.symbols[adjPos.row][adjPos.col] == PFIELD_CLOSED_TILE) {
+    for (int i = 0; i < ADJ_TILE_OFFSET_CNT; i++) {
+        Vector adjPos = vecAdd(pos, ADJ_TILE_OFFSETS[i]);
+        if (!vecIsInBounds(game.fsettings.size, adjPos)) {
+            continue;
+        }
+        if (game.pfield.symbols[adjPos.row][adjPos.col] == PFIELD_CLOSED_TILE) {
             openTile(game, adjPos);
         }
     }
@@ -184,6 +192,18 @@ int gameOpenTile(Game& game, Vector pos) {
         }
     }
     return ERR_NONE;
+}
+
+void flagAdjTiles(Game& game, Vector pos) {
+    for (int i = 0; i < ADJ_TILE_OFFSET_CNT; i++) {
+        Vector adjPos = vecAdd(pos, ADJ_TILE_OFFSETS[i]);
+        if (!vecIsInBounds(game.fsettings.size, adjPos)) {
+            continue;
+        }
+        if (game.pfield.symbols[adjPos.row][adjPos.col] == PFIELD_CLOSED_TILE) {
+            game.pfield.symbols[adjPos.row][adjPos.col] = PFIELD_FLAGGED_TILE;
+        }
+    }
 }
 int gameFlagTile(Game& game, Vector pos) {
     if (!vecIsInBounds(game.fsettings.size, pos)) {
@@ -213,13 +233,7 @@ void gameHint(Game& game) {
                 openAdjTiles(game, pos);
             }
             if (adjBombCnt == adjClosedCnt + adjFlaggedCnt) {
-                // flag adjacent tiles
-                for (int i = 0; i < ADJ_OFFSET_CNT; i++) {
-                    Vector adjPos = vecAdd(pos, ADJ_OFFSETS[i]);
-                    if (vecIsInBounds(game.fsettings.size, adjPos) && game.pfield.symbols[adjPos.row][adjPos.col] == PFIELD_CLOSED_TILE) {
-                        game.pfield.symbols[adjPos.row][adjPos.col] = PFIELD_FLAGGED_TILE;
-                    }
-                }
+                flagAdjTiles(game, pos);
             }
         }
     }

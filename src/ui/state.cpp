@@ -55,6 +55,7 @@ void printHelpHint(bool hintForNewGame) {
     }
     std::cout << " or \"quit\" to quit." << std::endl;
 }
+// Reprints the screen.
 void print(State state) {
     clearScreen();
     switch (state.id) {

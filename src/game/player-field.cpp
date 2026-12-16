@@ -44,9 +44,12 @@ void pfieldDel(PlayerField& pfield) {
 
 int pfieldGetAdjCnt(PlayerField pfield, Vector pos, char symbol) {
     int cnt = 0;
-    for (int i = 0; i < ADJ_OFFSET_CNT; i++) {
-        Vector adjPos = vecAdd(pos, ADJ_OFFSETS[i]);
-        cnt += vecIsInBounds(pfield.size, adjPos) && pfield.symbols[adjPos.row][adjPos.col] == symbol;
+    for (int i = 0; i < ADJ_TILE_OFFSET_CNT; i++) {
+        Vector adjPos = vecAdd(pos, ADJ_TILE_OFFSETS[i]);
+        if (!vecIsInBounds(pfield.size, adjPos)) {
+            continue;
+        }
+        cnt += pfield.symbols[adjPos.row][adjPos.col] == symbol;
     }
     return cnt;
 }

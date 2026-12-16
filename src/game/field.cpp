@@ -56,9 +56,12 @@ void fieldDel(Field& field) {
 
 int fieldGetAdjCnt(Field field, Vector pos, bool bomb) {
     int cnt = 0;
-    for (int i = 0; i < ADJ_OFFSET_CNT; i++) {
-        Vector adjPos = vecAdd(pos, ADJ_OFFSETS[i]);
-        cnt += vecIsInBounds(field.size, adjPos) && field.bombs[adjPos.row][adjPos.col] == bomb;
+    for (int i = 0; i < ADJ_TILE_OFFSET_CNT; i++) {
+        Vector adjPos = vecAdd(pos, ADJ_TILE_OFFSETS[i]);
+        if (!vecIsInBounds(field.size, adjPos)) {
+            continue;
+        }
+        cnt += field.bombs[adjPos.row][adjPos.col] == bomb;
     }
     return cnt;
 }

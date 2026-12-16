@@ -36,7 +36,7 @@ const int ERR_GAME_TILE_OUTSIDE_FIELD = 10;
 const int ERR_GAME_OPEN_TILE_IS_FLAGGED = 11;
 const int ERR_GAME_FLAGGED_TILE_IS_OPEN = 12;
 
-// Restrictions:
+// Limits:
 
 const int MAX_LINE_LEN = 1000;
 const int MAX_SCANNED_INT = 1000000;
@@ -47,5 +47,5 @@ const Vector MAX_FIELD_SIZE = {50, 30};
 const int MIN_BOMB_PERCENT = 1;
 const int MAX_BOMB_PERCENT = 50;
 
-int getMinBombCnt(int tileCnt);
-int getMaxBombCnt(int tileCnt);
+int getMinBombCnt(Vector size);
+int getMaxBombCnt(Vector size);

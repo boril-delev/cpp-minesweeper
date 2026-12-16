@@ -140,11 +140,11 @@ int cmdNewGame(LineStream& ls, Game& game) {
         return CMD_STATUS_FAIL;
     case ERR_GAME_TOO_FEW_BOMBS:
         std::cout << "Error: There are too few mines. The minimum is " << MIN_BOMB_PERCENT << "% (which is "
-                  << getMinBombCnt(fsettings.size.row * fsettings.size.col) << " for this field size)." << std::endl;
+                  << getMinBombCnt(fsettings.size) << " for this field size)." << std::endl;
         return CMD_STATUS_FAIL;
     case ERR_GAME_TOO_MANY_BOMBS:
         std::cout << "Error: There are too many mines. The maximum is " << MAX_BOMB_PERCENT << "% (which is "
-                  << getMaxBombCnt(fsettings.size.row * fsettings.size.col) << " for this field size)." << std::endl;
+                  << getMaxBombCnt(fsettings.size) << " for this field size)." << std::endl;
         return CMD_STATUS_FAIL;
     }
     gameDel(game);

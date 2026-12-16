@@ -16,6 +16,7 @@
 
 #pragma once
 
+// Represents a line of input with a cursor pointing at a character in it.
 struct LineStream {
     char* line;
     char* cursor;
@@ -32,11 +33,12 @@ void lsDel(LineStream& ls);
 bool lsIsAtEnd(LineStream ls);
 bool lsIsAtInt(LineStream ls);
 
-// Returns `false` if the next character is not `' '`.
-// Otherwise it moves `ls` until it reaches a character which is not `' '` and returns `true`.
+// Returns `false` if the next character in the stream is not `' '`. Otherwise, it moves the line
+// stream until it reaches a character which is not `' '` and returns `true`.
 bool lsSkipSpace(LineStream& ls);
-// Returns `false` if the next characters do not match `word` or the character after that is not `' '` or `'\0'`.
-// Otherwise it moves `ls` by the length of `word` and returns `true`.
+// Returns `false` if the next characters in the stream do not match the word's or the character
+// after that is not `' '` or `'\0'`. Otherwise, it moves the stream by the length of the word and
+// returns `true`.
 bool lsSkipWord(LineStream& ls, const char* word);
 
 // Returns:

@@ -21,15 +21,18 @@ struct Vector {
     int col;
 };
 
+// True if the vectors are equal.
 bool vecEq(Vector u, Vector v);
 
+// Adds vectors.
 Vector vecAdd(Vector u, Vector v);
+// Subtracts vectors.
 Vector vecSub(Vector u, Vector v);
 
 bool vecIsInBounds(Vector size, Vector pos);
 
-const int ADJ_OFFSET_CNT = 8;
-const Vector ADJ_OFFSETS[ADJ_OFFSET_CNT] = {
+const int ADJ_TILE_OFFSET_CNT = 8;
+const Vector ADJ_TILE_OFFSETS[ADJ_TILE_OFFSET_CNT] = {
     {-1, -1}, {-1,  0}, {-1,  1},
     { 0, -1},           { 0,  1},
     { 1, -1}, { 1,  0}, { 1,  1},

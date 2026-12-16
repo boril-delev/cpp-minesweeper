@@ -19,6 +19,7 @@
 
 #include "lib/vector.h"
 
+// Controls how the field is displayed.
 struct PlayerSettings {
     char closedSymbol;
     char flaggedSymbol;
@@ -42,7 +43,9 @@ struct PlayerField {
     char** symbols;
 };
 
+// Sets all tiles to closed.
 void pfieldNew(PlayerField& pfield, Vector size);
+// Copies another field.
 void pfieldNewCopy(PlayerField& pfield, PlayerField from);
 void pfieldDel(PlayerField& pfield);
 
